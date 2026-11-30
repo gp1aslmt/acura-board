@@ -253,6 +253,7 @@ button.flag.loc{cursor:pointer;font:inherit;font-size:inherit}.flag.loc small{co
 .lotmap{width:100%;max-width:560px;display:block;margin:6px auto}.lotmap .lot{fill:var(--chip);stroke:var(--line);stroke-width:1.5}.lotmap .bld{fill:color-mix(in srgb,var(--ink) 12%,var(--panel));stroke:var(--line)}.lotmap text{fill:var(--ink);font-size:11px;font-weight:600}.lotmap text.n{fill:var(--muted);font-weight:500;font-size:10px}.lotmap text.road{fill:var(--muted);font-size:9px;font-weight:500;letter-spacing:.04em}.lotmap .zg{cursor:pointer}.lotmap .zg:hover rect,.lotmap .zg:focus rect,.lotmap .zg.on rect{stroke:var(--a1);stroke-width:2.5}
 .flag.pdi{background:color-mix(in srgb,var(--a1) 15%,transparent);color:var(--a1);font-weight:600}button.flag.pdi-no{background:color-mix(in srgb,var(--a3) 22%,transparent);color:var(--ink);border:1px solid var(--a3);cursor:pointer;font:inherit;font-size:inherit;font-weight:600}
 .copy.req{background:color-mix(in srgb,var(--brand) 10%,var(--panel));border-color:color-mix(in srgb,var(--brand) 40%,var(--line));color:var(--ink)}a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:inherit}a.btn.primary{color:var(--brand-ink)}
+.reqnote{font-size:13px;background:color-mix(in srgb,var(--brand) 8%,var(--panel));border-left:3px solid var(--brand);padding:6px 10px;border-radius:6px;margin-top:6px}
 
 </style>
 </head>
@@ -614,6 +615,7 @@ async function apiPost(action, body) {
 function localOp(action, b) {
   if (action === 'verifyManager') { if (String(b.pin) !== '1234') throw Object.assign(new Error('bad_pin'), { code: 'bad_pin' }); return { ok: true }; }
   if (action === 'publish') { if (b.inventory) { DB.inventory = b.inventory; DB.firstLoad = false; } if (b.sales) DB.sales = b.sales; Object.assign(DB.config, b.config || {}); autoSold(DB); }
+  if (action === 'setRequest') { const u = DB.inventory.find(x => x.vin === b.vin); if (u) ['reqBy', 'reqAt', 'reqAppt', 'reqClient', 'reqNote'].forEach(k => { u[k] = b.clear ? '' : (b[k] || ''); }); }
   if (action === 'setHold') { DB.holds = DB.holds.filter(h => h.vin !== b.hold.vin); if (!b.hold.clear) DB.holds.push(b.hold); }
   if (action === 'setUnitMeta') { const u = DB.inventory.find(x => x.vin === b.vin); if (u) ['location', 'push', 'pushNote', 'status', 'soldOn', 'soldBy', 'reserved', 'reservedFor', 'reservedAt', 'mgrNote', 'spot', 'locAt', 'pdi', 'since', 'arrivedOn', 'eta', 'buyer', 'dealType', 'lender', 'dealNo', 'taxCredit'].forEach(k => { if (k in b) u[k] = b[k]; }); }
   if (action === 'setConfig') Object.assign(DB.config, b.config);
@@ -779,6 +781,7 @@ function card(u) {
   <div class="col"><span class="sw" style="background:${hex(u.int, INT)}"></span><div><small>Interior</small><strong>${esc(base(u.int))}${ccTag(u.int)}</strong></div></div></div>
   ${flags.length ? '<div class="specs">' + flags.join('') + '</div>' : ''}
   ${u.mgrNote && !isSold ? '<div class="mgrnote"><b>Manager note:</b> ' + esc(u.mgrNote) + '</div>' : ''}
+  ${u.reqBy && !isSold ? '<div class="reqnote"><b>&#9993; Requested by ' + esc(u.reqBy) + '</b>' + (u.reqAt ? ' &middot; ' + fmt(u.reqAt) : '') + (u.reqAppt ? '<br>Appointment: <b>' + esc(apptFmt(u.reqAppt)) + '</b>' : '') + (isMgr() && u.reqClient ? '<br>Client: ' + esc(u.reqClient) : '') + (isMgr() && u.reqNote ? '<br>Note: ' + esc(u.reqNote) : '') + '</div>' : ''}
   ${isSold && isMgr() && (u.dealType || u.lender || u.buyer || u.dealNo || u.taxCredit) ? '<div class="mgrnote"><b>Sale:</b> ' + esc([u.dealType, u.lender, u.buyer, u.dealNo ? 'deal ' + u.dealNo : '', u.taxCredit ? 'lease tax credit' : ''].filter(Boolean).join(' &middot; ')).replace(/&amp;middot;/g, '&middot;') + '</div>' : ''}
   <div class="ids"><div><div class="stk">${esc(u.stock || '')}</div><div class="store">${STORE[u.store]}${isSold ? (dts != null ? ' &middot; sold after ' + dts + ' days' : '') : onLot && u.since ? ' &middot; received ' + fmt(u.since) + ' (' + age(u) + ' days)' : ''}</div></div>
   <button type="button" class="copy mono" data-a="vin" aria-label="Copy VIN ${esc(u.vin)}">${esc(u.vin.slice(-8))} &#x29C9;</button></div>
@@ -1084,7 +1087,7 @@ function mergeVsr(results) {
   for (const r of results) for (const a of r.units) {
     const u = Object.fromEntries(K.map((k, i) => [k, a[i] ?? null])); u.year = yearOf(u.vin); now.add(u.vin);
     const o = prev.get(u.vin);
-    if (o) { ['dmg', 'client', 'hold', 'location', 'spot', 'locAt', 'pdi', 'push', 'pushNote', 'reserved', 'reservedFor', 'reservedAt', 'mgrNote', 'trip', 'arrivedOn'].forEach(k => { if (o[k] && !u[k]) u[k] = o[k]; }); u.first = o.first || cfg().reportDate || rd;
+    if (o) { ['dmg', 'client', 'hold', 'location', 'spot', 'locAt', 'pdi', 'reqBy', 'reqAt', 'reqAppt', 'reqClient', 'reqNote', 'push', 'pushNote', 'reserved', 'reservedFor', 'reservedAt', 'mgrNote', 'trip', 'arrivedOn'].forEach(k => { if (o[k] && !u[k]) u[k] = o[k]; }); u.first = o.first || cfg().reportDate || rd;
       if (o.arrivedOn && o.arrivedOn > rd && u.status !== 'H') { u.status = 'H'; u.since = o.arrivedOn; u.eta = null; } } else u.first = rd;
     fresh.push(u);
   }
@@ -1199,6 +1202,7 @@ function codesSheet() {
 $('codesBtn').onclick = codesSheet;
 /* ===== Ask the manager to request a Southwest car (opens the salesperson's own email) ===== */
 const REQ_TO = () => cfg().reqEmail || 'mtran@group1auto.com';
+const apptFmt = v => { const d = new Date(v); return isNaN(d) ? v : d.toLocaleString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
 function reqText(u, who) {
   const car = [u.year || '', 'Acura', u.model, u.trim, u.drive].filter(Boolean).join(' ');
   return { subject: 'Is this available? SW stock ' + u.stock + ' - ' + car,
@@ -1208,11 +1212,18 @@ function reqText(u, who) {
 function reqSheet(u) {
   sheet(`<h3>Ask Mike: is it available?</h3><p>${esc(u.model)} ${esc(u.trim)} &middot; stock ${esc(u.stock)} at Southwest Houston. This opens an email to ${esc(REQ_TO())} from your phone, filled in with the stock number, VIN and colors.</p>
   <div class="field"><label for="rqW">Your name</label><input id="rqW" maxlength="40" autocomplete="name"></div>
-  <div class="row"><button class="btn" data-x type="button">Cancel</button><button class="btn" data-cp type="button">Copy text</button><a class="btn primary" data-ok href="#">Open email</a></div>`, (sh, close) => {
-    $('rqW').value = me || '';
+  <h4 style="margin:12px 0 2px">Saved on the car, not in the email <small style="font-weight:500;color:var(--muted)">client info is managers only</small></h4>
+  <div class="grid2"><div class="field"><label for="rqC">Client (name, phone)</label><input id="rqC" maxlength="80" autocomplete="off"></div>
+  <div class="field"><label for="rqT">Appointment</label><input id="rqT" type="datetime-local"></div></div>
+  <div class="field"><label for="rqN">Note</label><input id="rqN" maxlength="120" placeholder="Example: wants to drive it Saturday, trading a 2019 RDX"></div>
+  <div class="row">${u.reqBy && isMgr() ? '<button class="btn" data-clr type="button">Clear request</button>' : ''}<button class="btn" data-x type="button">Cancel</button><button class="btn" data-sv type="button">Save on car only</button><button class="btn" data-cp type="button">Copy text</button><a class="btn primary" data-ok href="#">Save + open email</a></div>`, (sh, close) => {
+    $('rqW').value = me || u.reqBy || ''; if (isMgr()) { $('rqC').value = u.reqClient || ''; $('rqN').value = u.reqNote || ''; } $('rqT').value = u.reqAppt || '';
+    const saveReq = async quiet => { const w = titleCase($('rqW').value.trim()); if (!w) return false; try { await apiPost('setRequest', { vin: u.vin, reqBy: w, reqAt: todayStr(), reqAppt: $('rqT').value, reqClient: $('rqC').value.trim(), reqNote: $('rqN').value.trim() }); render(); if (!quiet) toast('Saved on the car'); return true; } catch (e) { toast('Could not save on the car. Try again.'); return false; } };
+    sh.querySelector('[data-sv]').onclick = async () => { if (!$('rqW').value.trim()) return toast('Add your name first'); if (await saveReq()) close(); };
+    const clr = sh.querySelector('[data-clr]'); if (clr) clr.onclick = async () => { try { await apiPost('setRequest', { vin: u.vin, clear: 1 }); render(); toast('Request cleared'); close(); } catch (e) { toast('Could not clear. Try again.'); } };
     const build = () => { const w = titleCase($('rqW').value.trim()); if (w) { me = w; try { localStorage.setItem(LS('me'), w); } catch (e) {} } return reqText(u, w); };
     const ok = sh.querySelector('[data-ok]');
-    ok.onclick = e => { if (!$('rqW').value.trim()) { e.preventDefault(); toast('Add your name first'); return; } const t = build(); ok.href = 'mailto:' + REQ_TO() + '?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(t.body); setTimeout(close, 300); };
+    ok.onclick = e => { if (!$('rqW').value.trim()) { e.preventDefault(); toast('Add your name first'); return; } const t = build(); ok.href = 'mailto:' + REQ_TO() + '?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(t.body); saveReq(true); setTimeout(close, 300); };
     sh.querySelector('[data-cp]').onclick = () => { const t = build(); copyText('To: ' + REQ_TO() + '\nSubject: ' + t.subject + '\n\n' + t.body, 'Copied. Paste it into an email to ' + REQ_TO()); };
     sh.querySelector('[data-x]').onclick = close;
   });
