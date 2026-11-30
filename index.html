@@ -1199,21 +1199,18 @@ function codesSheet() {
 $('codesBtn').onclick = codesSheet;
 /* ===== Ask the manager to request a Southwest car (opens the salesperson's own email) ===== */
 const REQ_TO = () => cfg().reqEmail || 'mtran@group1auto.com';
-function reqText(u, who, client, why, note) {
+function reqText(u, who) {
   const car = [u.year || '', 'Acura', u.model, u.trim, u.drive].filter(Boolean).join(' ');
   return { subject: 'Is this available? SW stock ' + u.stock + ' - ' + car,
-    body: ['Hi Mike,', '', 'Is this available? ' + why + '.', '', 'Stock: ' + u.stock, 'VIN: ' + u.vin, car, 'Color: ' + (u.ext || 'not listed') + ' / ' + (u.int || 'not listed') + ' interior',
-      'At: Group 1 Acura Southwest Houston' + (u.status === 'H' ? '' : u.eta ? ' (arriving about ' + fmt(u.eta) + ')' : ' (incoming)'), client ? 'Client: ' + client : '', note ? 'Note: ' + note : '', '', 'Thanks,', who].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n') };
+    body: ['Hi Mike,', '', 'Is this available?', '', 'Stock: ' + u.stock, 'VIN: ' + u.vin, car, 'Color: ' + (u.ext || 'not listed') + ' / ' + (u.int || 'not listed') + ' interior',
+      'At: Group 1 Acura Southwest Houston' + (u.status === 'H' ? '' : u.eta ? ' (arriving about ' + fmt(u.eta) + ')' : ' (incoming)'), '', 'Thanks,', who].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n') };
 }
 function reqSheet(u) {
   sheet(`<h3>Ask Mike: is it available?</h3><p>${esc(u.model)} ${esc(u.trim)} &middot; stock ${esc(u.stock)} at Southwest Houston. This opens an email to ${esc(REQ_TO())} from your phone, filled in with the stock number, VIN and colors.</p>
-  <div class="grid2"><div class="field"><label for="rqW">Your name</label><input id="rqW" maxlength="40" autocomplete="name"></div>
-  <div class="field"><label for="rqC">Client first name (optional)</label><input id="rqC" maxlength="30"></div></div>
-  <div class="field"><label for="rqY">What they want</label><select id="rqY"><option>I have a client who wants to see it</option><option>Client wants a test drive</option><option>Client is ready to buy if it's available</option><option>Client is asking about it</option></select></div>
-  <div class="field"><label for="rqN">Note (optional)</label><input id="rqN" maxlength="120" placeholder="Example: coming in Saturday at 11"></div>
+  <div class="field"><label for="rqW">Your name</label><input id="rqW" maxlength="40" autocomplete="name"></div>
   <div class="row"><button class="btn" data-x type="button">Cancel</button><button class="btn" data-cp type="button">Copy text</button><a class="btn primary" data-ok href="#">Open email</a></div>`, (sh, close) => {
     $('rqW').value = me || '';
-    const build = () => { const w = titleCase($('rqW').value.trim()); if (w) { me = w; try { localStorage.setItem(LS('me'), w); } catch (e) {} } return reqText(u, w, titleCase($('rqC').value.trim()), $('rqY').value, $('rqN').value.trim()); };
+    const build = () => { const w = titleCase($('rqW').value.trim()); if (w) { me = w; try { localStorage.setItem(LS('me'), w); } catch (e) {} } return reqText(u, w); };
     const ok = sh.querySelector('[data-ok]');
     ok.onclick = e => { if (!$('rqW').value.trim()) { e.preventDefault(); toast('Add your name first'); return; } const t = build(); ok.href = 'mailto:' + REQ_TO() + '?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(t.body); setTimeout(close, 300); };
     sh.querySelector('[data-cp]').onclick = () => { const t = build(); copyText('To: ' + REQ_TO() + '\nSubject: ' + t.subject + '\n\n' + t.body, 'Copied. Paste it into an email to ' + REQ_TO()); };
