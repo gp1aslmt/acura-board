@@ -535,7 +535,7 @@ const INB = [{ k: 'T', lab: 'In transit', c: 'var(--t1)' }, { k: 'A', lab: 'Assi
 const PAINT = [[/white/i, '#f4f4f1'], [/majestic black|crystal black|black/i, '#121214'], [/liquid carbon/i, '#3a3d42'], [/urban gray|gray|grey/i, '#7b8088'], [/lunar silver|solar silver|silver/i, '#c3c7cc'], [/double apex|apex blue/i, '#1f4fb8'], [/canyon river/i, '#2f5f7a'], [/performance red|milano red|red/i, '#b3141d'], [/tiger eye/i, '#b7792a'], [/blue/i, '#2c5aa0']];
 const INT = [[/ebony/i, '#1b1b1d'], [/red/i, '#8f1d22'], [/parchment/i, '#e2d6bd'], [/espresso/i, '#4a3326'], [/orchid/i, '#d9cfc6'], [/graystone/i, '#9a9a98'], [/azurite/i, '#2d4f86']];
 /* Lot zones laid out from the satellite view of 7201 Addison Ave. Managers can rename or add zones (Lot map > Edit zones). */
-const LOCATIONS = ['Showroom', 'Front line (US-59)', 'Freeway-side lot', 'Back lot (Cotesworth)', 'Addison Ave side', 'Front entrance', 'Service drive', 'Detail / PDI', 'Offsite / other store'];
+const LOCATIONS = ['Showroom', 'Front line (US-59)', 'Floor & Decor side', 'Back lot (Cotesworth)', 'Addison Ave side', 'Front entrance', 'Service drive', 'Detail / PDI', 'Offsite / other store'];
 const locs = () => { const c = String((typeof cfg === 'function' && cfg().locations) || '').split('\n').map(x => x.trim()).filter(Boolean); return c.length ? c : LOCATIONS; };
 const PDI_DAYS = 10; /* cars received in the last 10 days show 'PDI not done' until a manager marks it */
 const locText = u => [u.location, u.spot].filter(Boolean).join(' \u00b7 ');
@@ -1219,7 +1219,7 @@ function locSheet(u) {
     sh.querySelector('[data-ok]').onclick = () => pick ? save(pick, $('lSp').value.trim()) : toast('Tap a zone first');
   });
 }
-const ZONE_BOX = { 'Back lot (Cotesworth)': [70, 8, 300, 44], 'Addison Ave side': [8, 60, 56, 170], 'Showroom': [92, 70, 120, 70], 'Service drive': [92, 146, 120, 40], 'Freeway-side lot': [230, 60, 132, 140], 'Front entrance': [8, 238, 120, 40], 'Front line (US-59)': [136, 214, 226, 64] };
+const ZONE_BOX = { 'Back lot (Cotesworth)': [70, 8, 300, 44], 'Addison Ave side': [8, 60, 56, 170], 'Showroom': [92, 70, 120, 70], 'Service drive': [92, 146, 120, 40], 'Floor & Decor side': [230, 60, 132, 140], 'Freeway-side lot': [230, 60, 132, 140], 'Front entrance': [8, 238, 120, 40], 'Front line (US-59)': [136, 214, 226, 64] };
 function lotMap(focus) {
   const inv = (DB.inventory || []).filter(u => u.status === 'H' && u.store !== 'SW'), cnt = l => inv.filter(u => u.location === l).length, unset = inv.filter(u => !u.location).length;
   const zs = locs(), onMap = zs.filter(z => ZONE_BOX[z]), off = zs.filter(z => !ZONE_BOX[z]);
