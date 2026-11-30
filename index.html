@@ -252,6 +252,7 @@ button.flag.loc{cursor:pointer;font:inherit;font-size:inherit}.flag.loc small{co
 .zones{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.zone-b{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}.zone-b[aria-pressed=true]{background:var(--a1);border-color:var(--a1);color:#fff}
 .lotmap{width:100%;max-width:560px;display:block;margin:6px auto}.lotmap .lot{fill:var(--chip);stroke:var(--line);stroke-width:1.5}.lotmap .bld{fill:color-mix(in srgb,var(--ink) 12%,var(--panel));stroke:var(--line)}.lotmap text{fill:var(--ink);font-size:11px;font-weight:600}.lotmap text.n{fill:var(--muted);font-weight:500;font-size:10px}.lotmap text.road{fill:var(--muted);font-size:9px;font-weight:500;letter-spacing:.04em}.lotmap .zg{cursor:pointer}.lotmap .zg:hover rect,.lotmap .zg:focus rect,.lotmap .zg.on rect{stroke:var(--a1);stroke-width:2.5}
 .flag.pdi{background:color-mix(in srgb,var(--a1) 15%,transparent);color:var(--a1);font-weight:600}button.flag.pdi-no{background:color-mix(in srgb,var(--a3) 22%,transparent);color:var(--ink);border:1px solid var(--a3);cursor:pointer;font:inherit;font-size:inherit;font-weight:600}
+.copy.req{background:color-mix(in srgb,var(--brand) 10%,var(--panel));border-color:color-mix(in srgb,var(--brand) 40%,var(--line));color:var(--ink)}a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:inherit}a.btn.primary{color:var(--brand-ink)}
 
 </style>
 </head>
@@ -781,10 +782,11 @@ function card(u) {
   ${isSold && isMgr() && (u.dealType || u.lender || u.buyer || u.dealNo || u.taxCredit) ? '<div class="mgrnote"><b>Sale:</b> ' + esc([u.dealType, u.lender, u.buyer, u.dealNo ? 'deal ' + u.dealNo : '', u.taxCredit ? 'lease tax credit' : ''].filter(Boolean).join(' &middot; ')).replace(/&amp;middot;/g, '&middot;') + '</div>' : ''}
   <div class="ids"><div><div class="stk">${esc(u.stock || '')}</div><div class="store">${STORE[u.store]}${isSold ? (dts != null ? ' &middot; sold after ' + dts + ' days' : '') : onLot && u.since ? ' &middot; received ' + fmt(u.since) + ' (' + age(u) + ' days)' : ''}</div></div>
   <button type="button" class="copy mono" data-a="vin" aria-label="Copy VIN ${esc(u.vin)}">${esc(u.vin.slice(-8))} &#x29C9;</button></div>
-  <div class="actions"><button type="button" class="copy" data-a="pitch">Copy pitch</button>${isSold ? '' : '<button type="button" class="copy int-only" data-a="hold">' + (h ? 'Change hold' : 'Hold / Demo') + '</button>'}<button type="button" class="copy mgr-only int-only" data-a="edit">Manager edit</button></div></div>`;
+  <div class="actions"><button type="button" class="copy" data-a="pitch">Copy pitch</button>${isSold ? '' : '<button type="button" class="copy int-only" data-a="hold">' + (h ? 'Change hold' : 'Hold / Demo') + '</button>'}${!isSold && u.store === 'SW' ? '<button type="button" class="copy req" data-a="req">&#9993; Is it available? Email Mike</button>' : ''}<button type="button" class="copy mgr-only int-only" data-a="edit">Manager edit</button></div></div>`;
   el.querySelector('[data-a=vin]').onclick = () => copyText(u.vin, 'Copied VIN ' + u.vin);
   el.querySelector('[data-a=pitch]').onclick = () => copyText(pitchText(u), 'Copied. Paste it into a text.');
   const hb = el.querySelector('[data-a=hold]'); if (hb) hb.onclick = () => holdSheet(u);
+  const rq = el.querySelector('[data-a=req]'); if (rq) rq.onclick = () => reqSheet(u);
   el.querySelector('[data-a=edit]').onclick = () => editSheet(u);
   const pb = el.querySelector('[data-a=pdi]'); if (pb) pb.onclick = () => isMgr() ? pdiSheet(u) : toast('Ask a manager. The PDI is not marked done yet.');
   const lb = el.querySelector('[data-a=loc]'); if (lb) lb.onclick = () => isMgr() ? locSheet(u) : lotMap(u.location);
@@ -1195,6 +1197,29 @@ function codesSheet() {
     $('ccq').oninput = draw; draw(); sh.querySelector('[data-x]').onclick = close; });
 }
 $('codesBtn').onclick = codesSheet;
+/* ===== Ask the manager to request a Southwest car (opens the salesperson's own email) ===== */
+const REQ_TO = () => cfg().reqEmail || 'mtran@group1auto.com';
+function reqText(u, who, client, why, note) {
+  const car = [u.year || '', 'Acura', u.model, u.trim, u.drive].filter(Boolean).join(' ');
+  return { subject: 'Is this available? SW stock ' + u.stock + ' - ' + car,
+    body: ['Hi Mike,', '', 'Is this available? ' + why + '.', '', 'Stock: ' + u.stock, 'VIN: ' + u.vin, car, 'Color: ' + (u.ext || 'not listed') + ' / ' + (u.int || 'not listed') + ' interior',
+      'At: Group 1 Acura Southwest Houston' + (u.status === 'H' ? '' : u.eta ? ' (arriving about ' + fmt(u.eta) + ')' : ' (incoming)'), client ? 'Client: ' + client : '', note ? 'Note: ' + note : '', '', 'Thanks,', who].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n') };
+}
+function reqSheet(u) {
+  sheet(`<h3>Ask Mike: is it available?</h3><p>${esc(u.model)} ${esc(u.trim)} &middot; stock ${esc(u.stock)} at Southwest Houston. This opens an email to ${esc(REQ_TO())} from your phone, filled in with the stock number, VIN and colors.</p>
+  <div class="grid2"><div class="field"><label for="rqW">Your name</label><input id="rqW" maxlength="40" autocomplete="name"></div>
+  <div class="field"><label for="rqC">Client first name (optional)</label><input id="rqC" maxlength="30"></div></div>
+  <div class="field"><label for="rqY">What they want</label><select id="rqY"><option>I have a client who wants to see it</option><option>Client wants a test drive</option><option>Client is ready to buy if it's available</option><option>Client is asking about it</option></select></div>
+  <div class="field"><label for="rqN">Note (optional)</label><input id="rqN" maxlength="120" placeholder="Example: coming in Saturday at 11"></div>
+  <div class="row"><button class="btn" data-x type="button">Cancel</button><button class="btn" data-cp type="button">Copy text</button><a class="btn primary" data-ok href="#">Open email</a></div>`, (sh, close) => {
+    $('rqW').value = me || '';
+    const build = () => { const w = titleCase($('rqW').value.trim()); if (w) { me = w; try { localStorage.setItem(LS('me'), w); } catch (e) {} } return reqText(u, w, titleCase($('rqC').value.trim()), $('rqY').value, $('rqN').value.trim()); };
+    const ok = sh.querySelector('[data-ok]');
+    ok.onclick = e => { if (!$('rqW').value.trim()) { e.preventDefault(); toast('Add your name first'); return; } const t = build(); ok.href = 'mailto:' + REQ_TO() + '?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(t.body); setTimeout(close, 300); };
+    sh.querySelector('[data-cp]').onclick = () => { const t = build(); copyText('To: ' + REQ_TO() + '\nSubject: ' + t.subject + '\n\n' + t.body, 'Copied. Paste it into an email to ' + REQ_TO()); };
+    sh.querySelector('[data-x]').onclick = close;
+  });
+}
 /* ===== Car location: quick mark (managers) and the lot map (everyone) ===== */
 function pdiSheet(u) {
   if (!isMgr()) return pinSheet(() => pdiSheet(u));
