@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="G1 Acura">
+<meta name="theme-color" content="#c8102e">
+<meta name="robots" content="noindex,nofollow">
+<title>Group 1 Acura Lot Finder</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23c8102e'/%3E%3Ctext x='90' y='118' font-family='Arial' font-weight='700' font-size='88' text-anchor='middle' fill='white'%3EG1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<script>
+/* ===== PASTE YOUR GOOGLE APPS SCRIPT WEB APP LINK BETWEEN THE QUOTES (see SETUP_GUIDE.txt) ===== */
+window.API_URL = "https://script.google.com/macros/s/AKfycbzTwJ8dlSgrogZVy6MiHikMKwnFLzFq_63AZ5MmPH97-Krt2Se-T8YSGf_tKO9N6bTs7A/exec";
+</script>
+<style>
+:root{
+  --bg:#f3f5f9; --panel:#ffffff; --ink:#141a26; --muted:#5d6678; --line:#dde2ec; --chip:#eef1f7;
+  --brand:#c8102e; --brand-ink:#ffffff; --focus:#2563eb; --gold:#b7791f;
+  --mdx:#2563eb; --rdx:#0f9f8f; --adx:#ea7a12; --integra:#c026d3; --used:#64748b;
+  --a1:#16a34a; --a2:#84cc16; --a3:#f59e0b; --a4:#f97316; --a5:#dc2626;
+  --t1:#6366f1; --t2:#a78bfa;
+  --font-d:"Space Grotesk",system-ui,sans-serif; --font-b:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1320; --panel:#161d2e; --ink:#eef2fa; --muted:#9aa5bb; --line:#2a3349; --chip:#202a40;
+  --brand:#ef3e57; --brand-ink:#ffffff; --focus:#60a5fa; --gold:#f2b84b;
+  --mdx:#5b8cff; --rdx:#2cc7b5; --adx:#ff9a3c; --integra:#e05ef0; --used:#94a3b8;
+  --a1:#22c55e; --a2:#a3e635; --a3:#fbbf24; --a4:#fb923c; --a5:#f05252; --t1:#818cf8; --t2:#c4b5fd;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1320; --panel:#161d2e; --ink:#eef2fa; --muted:#9aa5bb; --line:#2a3349; --chip:#202a40;
+  --brand:#ef3e57; --brand-ink:#ffffff; --focus:#60a5fa; --gold:#f2b84b;
+  --mdx:#5b8cff; --rdx:#2cc7b5; --adx:#ff9a3c; --integra:#e05ef0; --used:#94a3b8;
+  --a1:#22c55e; --a2:#a3e635; --a3:#fbbf24; --a4:#fb923c; --a5:#f05252; --t1:#818cf8; --t2:#c4b5fd;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink);margin:0}
+body{font-family:var(--font-b);font-size:15px;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1280px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-block:10px}
+.brand{display:flex;align-items:baseline;gap:8px;margin-right:auto;min-width:0;flex-wrap:wrap}
+.brand h1{font-family:var(--font-d);font-size:21px;margin:0;letter-spacing:.2px}
+.brand h1 b{color:var(--brand)}
+.asof{font-size:12px;color:var(--muted)}
+.asof.stale{color:var(--a5);font-weight:600}
+.tabs{display:flex;gap:4px;background:var(--chip);border-radius:12px;padding:4px}
+.tabs button{border:0;background:transparent;padding:10px 16px;border-radius:9px;font-weight:700;min-height:44px;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--panel)}
+.iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.iconbtn svg{width:20px;height:20px}
+.iconbtn[aria-pressed="true"]{background:var(--a1);border-color:var(--a1);color:#fff}
+.iconbtn.mgr-on{border-color:var(--gold);color:var(--gold)}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:10px 14px;border-radius:9px;font-weight:600;font-size:15px;white-space:nowrap;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+.seg.status button[aria-pressed="true"],.seg.type button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg .n{font-weight:500;opacity:.8;margin-left:6px;font-variant-numeric:tabular-nums}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 240px;display:flex;gap:8px}
+.search input,.field input,.field select,.field textarea{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px;font-family:inherit}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 14px;font-weight:600;min-height:44px;white-space:nowrap}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.chart-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.chart-head h2,.sec h2{font-family:var(--font-d);font-size:17px;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:120px 1fr 44px;gap:10px;align-items:center}
+.bar .lab{font-weight:700;display:flex;align-items:center;gap:8px;font-size:14px;min-width:0}
+.bar .lab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .lab i{width:12px;height:12px;border-radius:50%;flex:none}
+.track{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--chip)}
+.track button{border:0;min-width:0;color:#fff;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;text-shadow:0 1px 1px rgba(0,0,0,.25);transition:filter .15s}
+.track button:hover{filter:brightness(1.08)}
+.track button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--ink)}
+.bar .tot{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.filters{display:grid;gap:10px}
+.frow{display:flex;gap:10px;align-items:flex-start}
+.frow[hidden]{display:none}
+.frow > span{flex:0 0 92px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.chip{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.chip .sw{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
+.chip .c{font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}
+.chip.model[aria-pressed="true"]{background:var(--mc);border-color:var(--mc);color:#fff}
+.bar-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.count{font-family:var(--font-d);font-size:18px;font-weight:700}
+.count small{font-family:var(--font-b);font-size:13px;color:var(--muted);font-weight:500;margin-left:6px}
+select{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:15px;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card.pushed{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent)}
+.card .paint{height:10px;background:var(--paint)}
+.card .body{padding:12px 14px 14px;display:grid;gap:10px}
+.holdbar{background:var(--t1);color:#fff;font-weight:700;font-size:13px;padding:7px 14px;display:flex;justify-content:space-between;gap:8px}
+.holdbar small{font-weight:500;opacity:.9}
+.c-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.c-model{font-family:var(--font-d);font-size:20px;font-weight:700;line-height:1.1}
+.c-model em{font-style:normal;color:var(--mc)}
+.c-trim{font-weight:600;color:var(--muted);font-size:14px;margin-top:2px}
+.age{flex:none;text-align:center;border-radius:10px;padding:6px 10px;color:#fff;min-width:64px;background:var(--agec)}
+.age b{display:block;font-family:var(--font-d);font-size:22px;line-height:1;font-variant-numeric:tabular-nums}
+.age span{font-size:11px;font-weight:600;letter-spacing:.3px}
+.colors{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.col{display:flex;gap:8px;align-items:center;min-width:0;font-size:13px}
+.col .sw{width:26px;height:26px;border-radius:8px;border:1px solid rgba(0,0,0,.2);flex:none}
+.col div{min-width:0}
+.col small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.col strong{display:block;font-weight:600;overflow-wrap:anywhere}
+.cc{display:inline-block;margin-left:6px;padding:0 5px;border-radius:5px;background:var(--chip,rgba(0,0,0,.07));font:600 11px/17px ui-monospace,Menlo,monospace;letter-spacing:.5px;vertical-align:1px}
+.codes{width:100%;border-collapse:collapse;font-size:14px}.codes th,.codes td{text-align:left;padding:7px 6px;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:middle}.codes th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}.codes tbody tr{cursor:pointer}.codes tbody tr:hover{background:rgba(0,0,0,.04)}.codes .sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.2);vertical-align:-2px;margin-right:6px}.codes h4{margin:14px 0 4px}
+.sheet .box.wide{max-width:640px;max-height:85vh;overflow:auto}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--muted)}
+.price b{font-family:var(--font-d);font-size:18px;color:var(--ink)}
+.specs{display:flex;flex-wrap:wrap;gap:6px}
+.flag{border-radius:6px;padding:4px 8px;font-size:12px;font-weight:700}
+.flag.recall{background:color-mix(in srgb,var(--a5) 16%,transparent);color:var(--a5)}
+.flag.dmg{background:var(--a5);color:#fff}
+.flag.hold{background:color-mix(in srgb,var(--t1) 18%,transparent);color:var(--t1)}
+.flag.ppo{background:color-mix(in srgb,var(--rdx) 16%,transparent);color:var(--rdx)}
+.flag.note{background:var(--chip);color:var(--muted)}
+.flag.new{background:var(--a1);color:#fff}
+.flag.push{background:linear-gradient(90deg,var(--a5),var(--gold));color:#fff}
+.flag.loc{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.flag.prog{background:color-mix(in srgb,var(--mdx) 16%,transparent);color:var(--mdx)}
+.flag.off{background:color-mix(in srgb,var(--a3) 22%,transparent);color:var(--a4)}
+.pushnote{font-size:13px;background:color-mix(in srgb,var(--gold) 14%,transparent);border-left:3px solid var(--gold);padding:6px 10px;border-radius:6px}
+.newtog{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;background:var(--panel)}
+.newtog input{width:18px;height:18px}
+.ids{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px dashed var(--line);padding-top:10px}
+.ids .stk{font-family:var(--font-d);font-weight:700;font-size:16px;letter-spacing:.3px}
+.ids .store{font-size:12px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:6px}
+.copy{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;min-height:36px}
+.copy.mono{font-family:ui-monospace,Menlo,monospace}
+.empty{text-align:center;padding:40px 16px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:10px;font-weight:600;z-index:60;max-width:90vw}
+.sheet{position:fixed;inset:0;background:rgba(10,14,24,.55);z-index:40;display:grid;place-items:center;padding:16px;overflow:auto}
+.sheet .box{background:var(--panel);color:var(--ink);border-radius:16px;padding:20px;max-width:560px;width:100%;display:grid;gap:12px;max-height:calc(100vh - 32px);overflow:auto}
+.sheet h3{font-family:var(--font-d);margin:0;font-size:20px}
+.sheet p{margin:0;color:var(--muted);line-height:1.5}
+.sheet .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.field{display:grid;gap:4px}
+.field label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
+.drop.over{border-color:var(--brand);color:var(--ink)}
+.filelist{display:grid;gap:6px;font-size:13px}
+.filelist div{display:flex;justify-content:space-between;gap:8px;background:var(--chip);padding:8px 10px;border-radius:8px}
+.gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}
+.gate .box{max-width:380px;width:100%;display:grid;gap:12px;text-align:center}
+.gate h2{font-family:var(--font-d);margin:0}
+.demo{background:color-mix(in srgb,var(--a3) 20%,transparent);color:var(--ink);font-size:13px;padding:8px 12px;border-radius:10px}
+/* Sales board */
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.kpi b{display:block;font-family:var(--font-d);font-size:26px;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+.pbar{height:10px;border-radius:6px;background:var(--chip);overflow:hidden;margin-top:8px;position:relative}
+.pbar i{display:block;height:100%;background:var(--a1);border-radius:6px}
+.pbar i.warn{background:var(--a3)}
+.pbar i.bad{background:var(--a5)}
+.pbar .pace{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.6}
+.lb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lb th,.lb td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.lb th:nth-child(2),.lb td:nth-child(2){text-align:left}
+.lb th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);cursor:pointer;user-select:none}
+.lb td.rank{font-family:var(--font-d);font-weight:700;color:var(--muted)}
+.lb tr.top1 td.rank{color:var(--gold)}
+.lb td .pbar{min-width:90px;margin:0}
+.tablewrap{overflow-x:auto}
+.deals{display:grid;gap:8px}
+.deal{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.deal .d1{font-weight:700;font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
+.deal .d2 b{display:block}
+.deal .d2 span{font-size:13px;color:var(--muted)}
+.deal .d3{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.deal .d3 b{font-family:var(--font-d);font-size:16px}
+.badge{display:inline-block;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;margin-right:4px;vertical-align:1px}
+.badge.N{background:color-mix(in srgb,var(--mdx) 18%,transparent);color:var(--mdx)}
+.badge.U{background:color-mix(in srgb,var(--used) 22%,transparent);color:var(--used)}
+.badge.D{background:color-mix(in srgb,var(--a1) 18%,transparent);color:var(--a1)}
+.badge.P{background:color-mix(in srgb,var(--a3) 22%,transparent);color:var(--a4)}
+.badge.X{background:color-mix(in srgb,var(--a5) 16%,transparent);color:var(--a5)}
+.sec{display:grid;gap:12px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.lbcards{display:none}
+/* Customer view: hide every internal number and the sales tab */
+body:not(.mgr) .mgr-only{display:none!important}
+[hidden]{display:none!important}
+@media (max-width:720px){
+  .top{position:static}
+  .bar{grid-template-columns:78px 1fr 34px}
+  .frow{flex-direction:column;gap:6px}.frow > span{flex:none;padding-top:0}
+  .seg button{padding:10px 11px}
+  .ctrl{min-width:0;max-width:100%;flex:1 1 100%}
+  .search{flex-wrap:wrap;min-width:0;max-width:100%;flex-basis:100%}
+  .search input{flex:1 1 100%}
+  .search .btn{flex:1 1 auto}
+  .seg{max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{flex:none}
+  .lb{display:none}.lbcards{display:grid;gap:8px}
+  .grid2{grid-template-columns:1fr}
+  .deal{grid-template-columns:1fr auto}.deal .d1{grid-column:1/-1}
+}
+.lbcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px}
+.lbcard .r1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lbcard .r1 b{font-family:var(--font-d);font-size:17px}
+.lbcard .r2{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lbcard .r2 strong{display:block;color:var(--ink);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.brand{display:flex;flex-direction:column;gap:1px;min-width:0}
+.tagline{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.dealbar{background:#b8860b;color:#fff;padding:7px 14px;font-weight:700;font-size:13px;display:flex;gap:6px;align-items:center}
+.dealbar small{font-weight:600;opacity:.9}
+.resbar{background:#6d28d9;color:#fff;padding:7px 14px;font-weight:700;font-size:13px;display:flex;flex-direction:column;gap:1px}
+.resbar small{font-weight:500;opacity:.92}
+.mgrnote{font-size:13px;background:var(--chip);border-left:3px solid #6d28d9;padding:6px 10px;border-radius:6px}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ck{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;min-height:32px;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.ck[aria-pressed="true"]{background:#e7f6ec;border-color:#1a9a4a;color:#137a3a}
+.ck i{font-style:normal;width:14px;height:14px;border-radius:4px;border:1.5px solid currentColor;display:inline-grid;place-items:center;font-size:10px;line-height:1}
+.budget td.need{font-weight:700}.budget td.need.bad{color:var(--a5)}.budget td.need.ok{color:#137a3a}
+.budget tr.sub td:first-child{padding-left:26px;color:var(--muted)}
+.chk{font-variant-numeric:tabular-nums;font-weight:600}
+.chk.done{color:#137a3a}
+.field.inline{display:flex;align-items:center;gap:8px}.field.inline input{width:auto;min-height:0;flex:none}
+.budget th:first-child,.budget td:first-child{text-align:left}
+
+.progs summary{list-style:none;cursor:pointer}.progs summary::-webkit-details-marker{display:none}.prog-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.prog-head h2{font-family:var(--font-d);margin:0;font-size:18px}.prog-head small{color:var(--muted)}.prog-head .btn{margin-left:auto}.prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}.prog ul{margin:6px 0 0;padding-left:18px}.prog li{margin:3px 0;font-size:14px}.prog-note{margin:10px 0 0;color:var(--muted);font-size:13px}.sheet textarea{width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid rgba(0,0,0,.2)}
+.apc{color:#c8102e;font-weight:800;letter-spacing:.2px;margin-right:2px}.stip{display:block;font-size:11px;line-height:1.35;color:var(--muted);margin-top:1px}.prog-mgr{margin-top:8px;border-top:1px dashed rgba(0,0,0,.18);padding-top:6px}.prog-mgr summary{font-size:12px;font-weight:600;color:var(--muted)}.prog-mgr li{font-size:12.5px}
+.prog-tc{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--a1) 14%,transparent);font-size:14px}.prog-tc b{font-size:18px;color:var(--a1)}.deal .gross{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}.deal .gross b{color:var(--ink)}.deal .gross b.neg{color:var(--a5)}
+.prog-disc{margin:10px 0 0;font-size:13px;color:var(--muted);font-style:italic}
+.prog-season{margin-top:10px;border:1px solid var(--a1);border-radius:10px;padding:8px 12px}.prog-season>b{color:var(--a1)}
+button.flag.loc{cursor:pointer;font:inherit;font-size:inherit}.flag.loc small{color:var(--muted);font-weight:500}.flag.loc.unset{border-style:dashed;color:var(--muted);background:transparent}
+.zones{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.zone-b{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}.zone-b[aria-pressed=true]{background:var(--a1);border-color:var(--a1);color:#fff}
+.lotmap{width:100%;max-width:560px;display:block;margin:6px auto}.lotmap .lot{fill:var(--chip);stroke:var(--line);stroke-width:1.5}.lotmap .bld{fill:color-mix(in srgb,var(--ink) 12%,var(--panel));stroke:var(--line)}.lotmap text{fill:var(--ink);font-size:11px;font-weight:600}.lotmap text.n{fill:var(--muted);font-weight:500;font-size:10px}.lotmap text.road{fill:var(--muted);font-size:9px;font-weight:500;letter-spacing:.04em}.lotmap .zg{cursor:pointer}.lotmap .zg:hover rect,.lotmap .zg:focus rect,.lotmap .zg.on rect{stroke:var(--a1);stroke-width:2.5}
+.flag.pdi{background:color-mix(in srgb,var(--a1) 15%,transparent);color:var(--a1);font-weight:600}button.flag.pdi-no{background:color-mix(in srgb,var(--a3) 22%,transparent);color:var(--ink);border:1px solid var(--a3);cursor:pointer;font:inherit;font-size:inherit;font-weight:600}
+
+</style>
+</head>
+<body>
+<main id="app">
+<header class="top"><div class="wrap">
+  <div class="brand"><h1>Group <b>1</b> Acura Sugar Land</h1><span class="tagline">A Group 1 Acura Sugar Land creation &middot; Private, team use only</span><span class="asof" id="asof"></span></div>
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="tabLot" aria-selected="true" aria-controls="view-lot">Lot Finder</button>
+    <button type="button" role="tab" id="tabSales" aria-selected="false" aria-controls="view-sales">Sales Board</button>
+  </div>
+  <button type="button" class="iconbtn" id="mgrBtn" title="Manager tools">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+    <span id="mgrLab">Manager</span></button>
+</div></header>
+<div class="wrap" id="demoWrap" style="padding-top:10px" hidden><div class="demo" id="demoNote"></div></div>
+
+<section id="view-lot" role="tabpanel" aria-labelledby="tabLot">
+<div class="wrap" style="display:grid;gap:14px;padding-block:14px 40px">
+  <div class="ctrl">
+    <div class="seg" role="group" aria-label="Store" id="storeSeg">
+      <button type="button" data-store="SL" aria-pressed="true">Sugar Land<span class="n" id="nSL"></span></button>
+      <button type="button" data-store="SW" aria-pressed="false">SW Houston store<span class="n" id="nSW"></span></button>
+    </div>
+  </div>
+  <div class="ctrl">
+    <div class="seg status" role="group" aria-label="Status" id="statusSeg">
+      <button type="button" data-status="H" aria-pressed="true">On the lot<span class="n" id="nH"></span></button>
+      <button type="button" data-status="I" aria-pressed="false">Incoming<span class="n" id="nI"></span></button>
+      <button type="button" data-status="D" aria-pressed="false">Held / Working<span class="n" id="nD"></span></button>
+      <button type="button" data-status="ALL" aria-pressed="false">All<span class="n" id="nALL"></span></button>
+      <button type="button" data-status="S" aria-pressed="false">Sold<span class="n" id="nS"></span></button>
+    </div>
+    <div class="search"><input id="q" type="search" inputmode="search" placeholder="Search stock #, VIN, color, trim, year" autocomplete="off" aria-label="Search">
+      <button type="button" class="btn" id="clearAll">Clear</button>
+      <button type="button" class="btn" id="codesBtn">Color codes</button>
+      <button type="button" class="btn" id="mapBtn">&#128205; Lot map</button>
+      <button type="button" class="btn primary mgr-only" id="updateBtn">Update inventory</button></div>
+  </div>
+  <section class="panel" aria-labelledby="chartTitle">
+    <div class="chart-head"><h2 id="chartTitle">Days on the lot by model</h2><div class="legend" id="legend"></div></div>
+    <div class="bars" id="bars"></div>
+  </section>
+  <section class="panel filters" aria-label="Filters">
+    <div class="frow"><span id="fModelLab">Model</span><div class="chips" id="fModel"></div></div>
+    <div class="frow" id="rowUsedModel" hidden><span>Model</span><div class="chips" id="fUModel"></div></div>
+    <div class="frow"><span>Trim</span><div class="chips" id="fTrim"></div></div>
+    <div class="frow" id="rowYear"><span>Year</span><div class="chips" id="fYear"></div></div>
+    <div class="frow"><span>Drive</span><div class="chips" id="fDrive"></div></div>
+    <div class="frow"><span>Paint</span><div class="chips" id="fExt"></div></div>
+    <div class="frow"><span>Interior</span><div class="chips" id="fInt"></div></div>
+  </section>
+  <section class="panel progs" id="progs" hidden aria-label="Programs and incentives"></section>
+  <div class="bar-tools">
+    <div class="count" id="count"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <label class="newtog"><input type="checkbox" id="onlyNew"> New this update<span class="n" id="nNew" style="opacity:.7;font-weight:500"></span></label>
+      <label class="newtog int-only"><input type="checkbox" id="onlyPush"> Push &amp; deals<span class="n" id="nPush" style="opacity:.7;font-weight:500"></span></label>
+      <label>Sort <select id="sort"><option value="push">Push first</option><option value="old">Oldest first</option><option value="new">Newest first</option><option value="eta">Arriving soonest</option><option value="model">Model and trim</option></select></label></div>
+  </div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+</div>
+</section>
+
+<section id="view-sales" role="tabpanel" aria-labelledby="tabSales" hidden>
+<div class="wrap" style="display:grid;gap:16px;padding-block:14px 40px">
+  <div class="sec-head">
+    <div class="ctrl">
+      <label>Month <select id="monthSel"></select></label>
+      <div class="seg status" role="group" aria-label="Deal filter" id="dealSeg">
+        <button type="button" data-f="All" aria-pressed="true">All</button>
+        <button type="button" data-f="New" aria-pressed="false">New</button>
+        <button type="button" data-f="Used" aria-pressed="false">Used</button>
+        <button type="button" data-f="Delivered" aria-pressed="false">Delivered</button>
+        <button type="button" data-f="Pending" aria-pressed="false">Pending</button>
+      </div>
+    </div>
+    <div class="ctrl">
+      <button type="button" class="btn mgr-only" id="goalBtn">Budget &amp; goals</button>
+      <button type="button" class="btn primary mgr-only" id="upBtn2">Upload sales logs</button>
+    </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <section class="sec mgr-only" id="budgetSec">
+    <div class="sec-head"><h2 style="font-family:var(--font-d);margin:0;font-size:18px">Budget &amp; pace <small style="font-weight:500;color:var(--muted);font-size:13px">managers only</small></h2>
+      <button type="button" class="btn" id="budgetBtn">Edit budget</button></div>
+    <div class="panel tablewrap"><table class="lb budget" id="budget"><thead><tr><th>Line</th><th>Budget</th><th>Sold</th><th>Left</th><th>On pace for</th><th>Need per selling day</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section class="sec">
+    <div class="sec-head"><h2 style="font-family:var(--font-d);margin:0;font-size:18px">Salesperson leaderboard</h2>
+      <div class="seg status" role="group" aria-label="Sort leaderboard" id="lbSort">
+        <button type="button" data-s="units" aria-pressed="true">By units</button>
+        <button type="button" data-s="new" aria-pressed="false">By new</button></div></div>
+    <div class="panel tablewrap"><table class="lb" id="lb"><thead><tr>
+      <th>#</th><th>Salesperson</th><th>New</th><th>Used</th><th>Units</th><th>Pending</th><th>Checklist</th><th>Goal</th></tr></thead><tbody></tbody></table>
+      <div class="lbcards" id="lbCards"></div></div>
+  </section>
+  <section class="sec">
+    <div class="sec-head"><h2 style="font-family:var(--font-d);margin:0;font-size:18px">Deal log</h2>
+      <div class="search" style="max-width:420px"><input id="dq" type="search" placeholder="Search stock #, vehicle, deal #" aria-label="Search deals"></div></div>
+    <div class="deals" id="deals"></div>
+  </section>
+</div>
+</section>
+</main>
+<input type="file" id="fileIn" accept=".pdf,.xlsx,.xls,.csv" multiple hidden>
+
+<script id="seed-data" type="application/json">{}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script id="vsr-parse">
+/* Parses an Acura Vehicle Status Report (VSR) PDF's text into Lot Finder units.
+   Input: pages = [[{s, x, y, w}]] where y grows downward and x is the left edge.
+   Output: {store, reportDate, units:[...]} with units in the Lot Finder array order. */
+(function (root) {
+  const TRIM = {
+    DE4H2: ['Integra', 'Base', 'FWD', 'CVT'], DE4H3: ['Integra', 'A-Spec', 'FWD', 'CVT'], DE4H6: ['Integra', 'A-Spec Tech', 'FWD', 'CVT'],
+    DE4G7: ['Integra', 'A-Spec Tech', 'FWD', '6MT'], DE5G9: ['Integra', 'Type S', 'FWD', '6MT'],
+    SA1H3: ['ADX', 'Base', 'FWD', 'CVT'], SA1H5: ['ADX', 'A-Spec', 'FWD', 'CVT'], SA1H7: ['ADX', 'A-Spec Advance', 'FWD', 'CVT'],
+    SA2H3: ['ADX', 'Base', 'AWD', 'CVT'], SA2H5: ['ADX', 'A-Spec', 'AWD', 'CVT'], SA2H7: ['ADX', 'A-Spec Advance', 'AWD', 'CVT'],
+    TC2H4: ['RDX', 'Base', 'SH-AWD', '10AT'], TC2H5: ['RDX', 'Tech', 'SH-AWD', '10AT'], TC2H6: ['RDX', 'A-Spec', 'SH-AWD', '10AT'], TC2H8: ['RDX', 'A-Spec Advance', 'SH-AWD', '10AT'],
+    YD9H3: ['MDX', 'Base', 'FWD', '10AT'], YD9H4: ['MDX', 'Tech', 'FWD', '10AT'], YE1H3: ['MDX', 'Base', 'SH-AWD', '10AT'], YE1H4: ['MDX', 'Tech', 'SH-AWD', '10AT'],
+    YE1H0: ['MDX', 'A-Spec', 'SH-AWD', '10AT'], YE1H8: ['MDX', 'Advance', 'SH-AWD', '10AT'], YE1H9: ['MDX', 'A-Spec Advance', 'SH-AWD', '10AT'], YD8H8: ['MDX', 'Type S Advance', 'SH-AWD', '10AT']
+  };
+  const EXT = {
+    BK: { ADX: 'Crystal Black Pearl', _: 'Majestic Black Pearl' }, BX: { ADX: 'Crystal Black Pearl', _: 'Majestic Black Pearl' }, BV: { _: 'Majestic Black Pearl' },
+    BA: { ADX: 'Double Apex Blue Pearl II', _: 'Apex Blue Pearl' }, BB: { _: 'Double Apex Blue Pearl II' }, BO: { Integra: 'Double Apex Blue Pearl', _: 'Apex Blue Pearl' },
+    BP: { Integra: 'Double Apex Blue Pearl', _: 'Apex Blue Pearl' }, BQ: { _: 'Apex Blue Pearl' }, BR: { _: 'Apex Blue Pearl' }, BM: { _: 'Canyon River Blue Metallic' },
+    GR: { _: 'Liquid Carbon Metallic' }, GS: { _: 'Liquid Carbon Metallic' }, GT: { _: 'Liquid Carbon Metallic' },
+    GV: { _: 'Urban Gray Pearl' }, GX: { _: 'Urban Gray Pearl' }, GY: { _: 'Urban Gray Pearl' },
+    RE: { ADX: 'Milano Red', _: 'Performance Red Pearl' }, RX: { _: 'Performance Red Pearl' },
+    SY: { MDXL: 'Lunar Silver Metallic', _: 'Solar Silver Metallic' }, SZ: { _: 'Solar Silver Metallic' },
+    WH: { _: 'Platinum White Pearl' }, WV: { _: 'Platinum White Pearl' }, WX: { _: 'Platinum White Pearl' }
+  };
+  const INTC = { EN: 'Ebony', RE: 'Red', OR: 'Orchid', ES: 'Espresso', PA: 'Parchment', GS: 'Graystone', BU: 'Azurite Blue' };
+  const STORES = { '251611': 'SL', '251078': 'SW' };
+  const pad = n => String(n).padStart(2, '0');
+  const iso = d => d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
+  function mmdd(s, rd, future) {
+    if (!/^\d{4}$/.test(s)) return null;
+    const m = +s.slice(0, 2), d = +s.slice(2);
+    if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+    const ry = +rd.slice(0, 4);
+    let y = ry;
+    const cand = Date.UTC(y, m - 1, d), ref = Date.parse(rd + 'T00:00:00Z');
+    if (future) { if (cand < ref - 120 * 864e5) y = ry + 1; }
+    else if (cand > ref + 31 * 864e5) y = ry - 1;
+    return iso(new Date(Date.UTC(y, m - 1, d)));
+  }
+  function splitWords(items) {
+    const out = [];
+    for (const it of items) {
+      const s = it.s; if (!s || !s.trim()) continue;
+      const cw = s.length ? (it.w || s.length * 4) / s.length : 4;
+      let i = 0;
+      for (const part of s.split(/(\s+)/)) {
+        if (part.trim()) out.push({ s: part, x: it.x + i * cw, y: it.y });
+        i += part.length;
+      }
+    }
+    return out;
+  }
+  function lines(words) {
+    const sorted = words.slice().sort((a, b) => a.y - b.y || a.x - b.x);
+    const L = [];
+    for (const w of sorted) {
+      const last = L[L.length - 1];
+      if (last && Math.abs(last.y - w.y) <= 2.5) last.w.push(w); else L.push({ y: w.y, w: [w] });
+    }
+    L.forEach(l => l.w.sort((a, b) => a.x - b.x));
+    return L;
+  }
+  function parse(pages) {
+    let store = null, reportDate = null;
+    const units = [], seen = new Set();
+    let loaners = 0; const loanerVins = [];
+    let A = null;
+    for (const items of pages) {
+      const L = lines(splitWords(items));
+      for (let li = 0; li < L.length; li++) {
+        const ws = L[li].w, txt = ws.map(w => w.s).join(' ');
+        if (!reportDate) { const m = txt.match(/(\d{2})\/(\d{2})\/(\d{4})/); if (m) reportDate = m[3] + '-' + m[1] + '-' + m[2]; }
+        if (!store) { const m = txt.match(/^Dealer\s+(\d{6})/); if (m) store = STORES[m[1]] || m[1]; }
+        if (/\bVIN\b/.test(txt) && /Customer/.test(txt) && /\bWh\b/.test(txt)) {
+          const at = (name, n) => { const f = ws.filter(w => w.s === name); return f.length ? f[n || 0].x : null; };
+          const top = L[li - 1] ? L[li - 1].w : [];
+          const atT = name => { const f = top.find(w => w.s === name); return f ? f.x : null; };
+          const dts = ws.filter(w => w.s === 'Dt').map(w => w.x);
+          A = { stop: atT('Stop'), camp: atT('Campaign'), order: at('Order') ?? atT('Order') ?? at('Type'), ppo: at('PPO'), from: atT('From'), asn: atT('Asn'), ship: dts[0], loc: at('Loc'), eta: at('ETA'), rcv: atT('Rcv'), wh: at('Wh'), inv: at('Inv'), hn: atT('HN'), pres: at('Pres'), cust: at('Customer') };
+          continue;
+        }
+        if (!A || !ws.length || !/^(ONH|SHP|ASN)$/.test(ws[0].s)) continue;
+        const st = ws[0].s, mid = ws[2] ? ws[2].s : '';
+        const vi = ws.findIndex(w => /^[0-9A-HJ-NPR-Z]{17}\*?$/.test(w.s));
+        if (vi < 0) continue;
+        const vin = ws[vi].s.replace('*', ''), fresh = ws[vi].s.endsWith('*');
+        if (seen.has(vin)) continue;
+        const spec = TRIM[mid.slice(0, 5)] || [null, ws[3] ? ws[3].s : '', '', ws[4] ? ws[4].s : ''];
+        let model = spec[0];
+        if (!model) model = /^DE/.test(mid) ? 'Integra' : /^SA/.test(mid) ? 'ADX' : /^TC/.test(mid) ? 'RDX' : /^Y[DE]/.test(mid) ? 'MDX' : mid;
+        const col = ws.slice(3, vi).map(w => w.s).find(s => /^\+?[A-Z]{2}\/[A-Z]{2}$/.test(s)) || '';
+        const [ec, ic] = col.replace('+', '').split('/');
+        const em = EXT[ec] || {};
+        const extName = (model === 'MDX' && /Type S/.test(spec[1]) && /^B[OPQ]$/.test(ec) && 'Double Apex Blue Pearl') || (model === 'MDX' && /A-Spec/.test(spec[1]) && em.MDXL) || em[model] || em._;
+        const ext = extName ? extName + ' (' + ec + ')' : (ec || '');
+        const intr = ic ? (INTC[ic] || ic) + ' (' + ic + ')' : '';
+        const f = { stop: 0, recall: 0, ppo: 0, pres: 0, order: null, from: null, asn: null, ship: null, loc: null, eta: null, rcv: null, wh: null, inv: null, note: [] };
+        const near = (x, a, tol) => a != null && Math.abs(x - a) <= tol;
+        for (const w of ws.slice(vi + 1)) {
+          const s = w.s, x = w.x;
+          if (A.cust != null && x >= A.cust - 6) { f.note.push(s); continue; }
+          if (s === 'Y') {
+            if (near(x, A.pres, 14)) f.pres = 1;
+            else if (near(x, A.ppo, 12)) f.ppo = 1;
+            else if (near(x, A.camp, 14)) f.recall = 1;
+            else if (near(x, A.stop, 14)) f.stop = 1;
+            continue;
+          }
+          if (st === 'ONH' && /^[A-Z]$/.test(s) && near(x, A.order, 14)) { f.order = s; continue; }
+          if (/^\d{6}$/.test(s) && near(x, A.from, 14)) { f.from = s; continue; }
+          if (/^[A-Z]{2}$/.test(s) && near(x, A.loc, 10)) { f.loc = s; continue; }
+          if (s === 'PENDING') { f.eta = 'PENDING'; continue; }
+          if (/^\d{4}$/.test(s)) {
+            const c = [['asn', A.asn], ['ship', A.ship], ['eta', A.eta], ['rcv', A.rcv], ['hn', A.hn]].filter(c => c[1] != null)
+              .map(c => [c[0], Math.abs(x - c[1])]).sort((a, b) => a[1] - b[1])[0];
+            if (st === 'ONH') {
+              if (near(x, A.rcv, 14) && f.rcv == null) f.rcv = s;
+            } else if (c) f[c[0]] = s;
+            continue;
+          }
+          if (/^\d{1,4}$/.test(s)) {
+            if (near(x, A.wh, 9) && f.wh == null) f.wh = +s;
+            else if (near(x, A.inv, 9) && f.inv == null) f.inv = +s;
+          }
+        }
+        if (st === 'ONH' && f.order === 'L') { loaners++; loanerVins.push(vin); seen.add(vin); continue; }
+        seen.add(vin);
+        const rd = reportDate || iso(new Date());
+        const status = st === 'ONH' ? 'H' : st === 'SHP' ? 'T' : 'A';
+        let since = null;
+        if (status === 'H') {
+          if (f.inv != null) since = iso(new Date(Date.parse(rd + 'T00:00:00Z') - f.inv * 864e5));
+          else since = mmdd(f.rcv, rd, false);
+        }
+        const notes = [];
+        if (f.stop) notes.push('Stop sale');
+        if (f.from && STORES[f.from] !== store && status === 'H') notes.push('Dealer trade');
+        if (fresh && status !== 'H') notes.push('New on report');
+        if (f.eta === 'PENDING') notes.push('ETA pending');
+        const cn = f.note.join(' ').trim();
+        if (cn) notes.push('Customer on report');
+        units.push([vin, vin.slice(-8), store, status, model, spec[1], spec[2], spec[3], ext, intr, since,
+          status === 'H' || f.eta === 'PENDING' ? null : mmdd(f.eta, rd, true), status === 'T' ? mmdd(f.ship, rd, false) : null,
+          f.recall ? 1 : 0, 0, f.ppo ? 1 : 0, f.pres ? 1 : 0, notes.join(' · ') || null, null, null]);
+      }
+    }
+    units.forEach(u => { u[2] = store; });
+    return { store, reportDate, units, loaners, loanerVins };
+  }
+  root.parseVSR = parse;
+  if (typeof module !== 'undefined') module.exports = { parse };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="app-js">
+(function(){
+'use strict';
+/* ===== 1. Settings ===== */
+const API_URL = window.API_URL || '';            // set at the top of index.html
+const GAS = !!(window.google && google.script && google.script.run);   // page served by the Apps Script itself
+const LIVE = GAS || /^https:\/\/script\.google\.com\//.test(API_URL);
+const gasCall = body => new Promise((res, rej) => google.script.run.withSuccessHandler(s => res(JSON.parse(s))).withFailureHandler(rej).api(body));
+const LS = k => 'g1lf.' + k;
+const $ = id => document.getElementById(id);
+const STORE = { SL: 'Sugar Land', SW: 'Southwest Houston' };
+const MODELS = ['MDX', 'RDX', 'ADX', 'Integra'];
+const MC = { MDX: 'var(--mdx)', RDX: 'var(--rdx)', ADX: 'var(--adx)', Integra: 'var(--integra)' };
+const BUCKETS = [{ k: 0, lab: '0-30 days', max: 30, c: 'var(--a1)' }, { k: 1, lab: '31-60', max: 60, c: 'var(--a2)' }, { k: 2, lab: '61-90', max: 90, c: 'var(--a3)' }, { k: 3, lab: '91-180', max: 180, c: 'var(--a4)' }, { k: 4, lab: '180+', max: 1e9, c: 'var(--a5)' }];
+const INB = [{ k: 'T', lab: 'In transit', c: 'var(--t1)' }, { k: 'A', lab: 'Assigned, not shipped', c: 'var(--t2)' }];
+const PAINT = [[/white/i, '#f4f4f1'], [/majestic black|crystal black|black/i, '#121214'], [/liquid carbon/i, '#3a3d42'], [/urban gray|gray|grey/i, '#7b8088'], [/lunar silver|solar silver|silver/i, '#c3c7cc'], [/double apex|apex blue/i, '#1f4fb8'], [/canyon river/i, '#2f5f7a'], [/performance red|milano red|red/i, '#b3141d'], [/tiger eye/i, '#b7792a'], [/blue/i, '#2c5aa0']];
+const INT = [[/ebony/i, '#1b1b1d'], [/red/i, '#8f1d22'], [/parchment/i, '#e2d6bd'], [/espresso/i, '#4a3326'], [/orchid/i, '#d9cfc6'], [/graystone/i, '#9a9a98'], [/azurite/i, '#2d4f86']];
+/* Lot zones laid out from the satellite view of 7201 Addison Ave. Managers can rename or add zones (Lot map > Edit zones). */
+const LOCATIONS = ['Showroom', 'Front line (US-59)', 'Freeway-side lot', 'Back lot (Cotesworth)', 'Addison Ave side', 'Front entrance', 'Service drive', 'Detail / PDI', 'Offsite / other store'];
+const locs = () => { const c = String((typeof cfg === 'function' && cfg().locations) || '').split('\n').map(x => x.trim()).filter(Boolean); return c.length ? c : LOCATIONS; };
+const PDI_DAYS = 10; /* cars received in the last 10 days show 'PDI not done' until a manager marks it */
+const locText = u => [u.location, u.spot].filter(Boolean).join(' \u00b7 ');
+const YEARS = { L: 2020, M: 2021, N: 2022, P: 2023, R: 2024, S: 2025, T: 2026, V: 2027, W: 2028, X: 2029 };
+const BOARD_START = '2026-11'; /* the board counts deals from November 2026 forward only */
+const K = ['vin', 'stock', 'store', 'status', 'model', 'trim', 'drive', 'trans', 'ext', 'int', 'since', 'eta', 'shipped', 'recall', 'dmg', 'ppo', 'presold', 'note', 'client', 'hold', 'first', 'missing', 'soldOn'];
+
+/* ===== 2. Helpers ===== */
+const pad = n => String(n).padStart(2, '0');
+const isoLocal = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const todayStr = () => isoLocal(new Date());
+const dayDiff = (a, b) => Math.round((Date.parse(b + 'T12:00:00') - Date.parse(a + 'T12:00:00')) / 864e5);
+const fmt = s => { if (!s) return ''; const [, m, d] = s.split('-'); return (+m) + '/' + (+d); };
+const hex = (t, map) => { for (const [r, h] of map) if (r.test(t || '')) return h; return '#999'; };
+const base = s => (s || '').replace(/\s*\([A-Z0-9]+\)\s*$/, '').trim() || 'Unknown';
+/* VIN decoder: characters 4-8 are Acura's model code; 10 = model year; stock # = last 8 of the VIN */
+const VMAP = { DE4H2: ['Integra', 'Base', 'FWD', 'CVT'], DE4H3: ['Integra', 'A-Spec', 'FWD', 'CVT'], DE4H6: ['Integra', 'A-Spec Tech', 'FWD', 'CVT'], DE4G7: ['Integra', 'A-Spec Tech', 'FWD', '6MT'], DE5G9: ['Integra', 'Type S', 'FWD', '6MT'],
+  SA1H3: ['ADX', 'Base', 'FWD', 'CVT'], SA1H5: ['ADX', 'A-Spec', 'FWD', 'CVT'], SA1H7: ['ADX', 'A-Spec Advance', 'FWD', 'CVT'], SA2H3: ['ADX', 'Base', 'AWD', 'CVT'], SA2H5: ['ADX', 'A-Spec', 'AWD', 'CVT'], SA2H7: ['ADX', 'A-Spec Advance', 'AWD', 'CVT'],
+  TC2H4: ['RDX', 'Base', 'SH-AWD', '10AT'], TC2H5: ['RDX', 'Tech', 'SH-AWD', '10AT'], TC2H6: ['RDX', 'A-Spec', 'SH-AWD', '10AT'], TC2H8: ['RDX', 'A-Spec Advance', 'SH-AWD', '10AT'],
+  YD9H3: ['MDX', 'Base', 'FWD', '10AT'], YD9H4: ['MDX', 'Tech', 'FWD', '10AT'], YE1H3: ['MDX', 'Base', 'SH-AWD', '10AT'], YE1H4: ['MDX', 'Tech', 'SH-AWD', '10AT'], YE1H8: ['MDX', 'Advance', 'SH-AWD', '10AT'],
+  YE1H0: ['MDX', 'A-Spec', 'SH-AWD', '10AT'], YE1H9: ['MDX', 'A-Spec Advance', 'SH-AWD', '10AT'], YD8H8: ['MDX', 'Type S Advance', 'SH-AWD', '10AT'] };
+const PLANT = { A: 'Marysville, OH', L: 'East Liberty, OH', M: 'Celaya, Mexico' };
+const decodeVin = v => { v = String(v || '').toUpperCase().trim(); if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(v)) return null; const m = VMAP[v.slice(3, 8)];
+  return { vin: v, stock: v.slice(-8), year: YEARS[v[9]] || null, model: m ? m[0] : null, trim: m ? m[1] : null, drive: m ? m[2] : null, trans: m ? m[3] : null, plant: PLANT[v[10]] || '' }; };
+/* One name per salesperson: the NC log has first names, the UC log full names */
+const usd = v => v == null || v === '' || isNaN(+v) ? '-' : (+v < 0 ? '-$' : '$') + Math.abs(Math.round(+v)).toLocaleString('en-US');
+const rn = n => { const f = String(n || '').trim().split(/\s+/)[0]; return f ? f[0].toUpperCase() + f.slice(1).toLowerCase() : null; };
+const ccode = s => ((s || '').match(/\(([A-Z0-9]+)\)\s*$/) || [])[1] || '';
+const ccTag = s => ccode(s) ? '<span class="cc" title="Factory color code">' + ccode(s) + '</span>' : '';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const yearOf = vin => YEARS[(vin || '')[9]] || null;
+const titleCase = s => String(s || '').trim().toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
+const monthKey = d => d ? d.slice(0, 7) : null;
+const monthName = k => { const [y, m] = k.split('-'); return new Date(+y, +m - 1, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' }); };
+const num = v => { if (v == null || v === '') return 0; const n = +String(v).replace(/[^0-9.-]/g, ''); return isNaN(n) ? 0 : n; };
+const nowIso = () => new Date().toISOString();
+let tt; function toast(m) { let el = document.querySelector('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el); } el.textContent = m; clearTimeout(tt); tt = setTimeout(() => el.remove(), 2800); }
+function copyText(t, msg) { const done = () => toast(msg || 'Copied'); try { navigator.clipboard.writeText(t).then(done, () => fallbackCopy(t, msg)); } catch (e) { fallbackCopy(t, msg); } }
+function fallbackCopy(t, msg) { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select(); try { document.execCommand('copy'); toast(msg || 'Copied'); } catch (e) { toast(t); } ta.remove(); }
+function sheet(html, onMount) { const sh = document.createElement('div'); sh.className = 'sheet'; sh.innerHTML = '<div class="box" role="dialog" aria-modal="true">' + html + '</div>'; document.body.append(sh); sh.addEventListener('click', e => { if (e.target === sh) sh.remove(); }); const close = () => sh.remove(); onMount && onMount(sh, close); const f = sh.querySelector('input,select,button'); f && f.focus(); return close; }
+
+/* ===== 3. Data store (Google Sheet when live, this device when previewing) ===== */
+const SEED = (() => { try { return JSON.parse($('seed-data').textContent); } catch (e) { return null; } })();
+let DB = { inventory: [], sales: [], holds: [], config: {} };
+const DEF_CFG = { newGoal: 40, usedGoal: 25, pushDays: 90, spGoals: {}, budgets: {}, reportDate: null, checked: null };
+function normalize(d) {
+  d = d || {};
+  const inv = (d.inventory || []).map(u => Array.isArray(u) ? Object.fromEntries(K.map((k, i) => [k, u[i] ?? null])) : u);
+  inv.forEach(u => { if (!u.year) u.year = yearOf(u.vin); if (u.drive === 'AWD') u.drive = 'SH-AWD'; const dv = decodeVin(u.vin); if (dv && dv.model) { if (!u.trans) u.trans = dv.trans; if (!u.trim) u.trim = dv.trim; if (!u.drive) u.drive = dv.drive; } ['recall', 'dmg', 'ppo', 'presold'].forEach(k => u[k] = +u[k] || 0); u.push = +u.push || 0; });
+  const cfg = Object.assign({}, DEF_CFG, d.config || {});
+  if (typeof cfg.budgets === 'string') { try { cfg.budgets = JSON.parse(cfg.budgets || '{}'); } catch (e) { cfg.budgets = {}; } }
+  if (typeof cfg.spGoals === 'string') { try { cfg.spGoals = JSON.parse(cfg.spGoals || '{}'); } catch (e) { cfg.spGoals = {}; } }
+  ['newGoal', 'usedGoal', 'pushDays'].forEach(k => cfg[k] = +cfg[k] || DEF_CFG[k]);
+  const firstLoad = inv.length > 0 && inv.every(u => u.first === cfg.reportDate);
+  return { firstLoad, inventory: inv, sales: (d.sales || []).filter(s => (s.month || '') >= BOARD_START).map(s => { const o = Object.assign({}, s, { units: +s.units || 0, sp1: rn(s.sp1), sp2: rn(s.sp2) }); if (o.sp2 === o.sp1) o.sp2 = null; return o; }), holds: d.holds || [], checks: d.checks || {}, config: cfg };
+}
+const local = {
+  load() { try { const s = localStorage.getItem(LS('db')); if (s) return normalize(JSON.parse(s)); } catch (e) {} return normalize(SEED || {}); },
+  save() { try { localStorage.setItem(LS('db'), JSON.stringify(DB)); } catch (e) { toast('This device is out of storage space'); } }
+};
+const auth = { pass: localStorage.getItem(LS('pass')) || '', pin: sessionStorage.getItem(LS('pin')) || '' };
+async function apiGet() {
+  const j = GAS ? await gasCall({ action: 'sync', passcode: auth.pass, pin: auth.pin }) : await (await fetch(API_URL + '?action=sync&passcode=' + encodeURIComponent(auth.pass) + (auth.pin ? '&pin=' + encodeURIComponent(auth.pin) : ''), { cache: 'no-store' })).json();
+  if (j.error) throw Object.assign(new Error(j.error), { code: j.error }); return j;
+}
+async function apiPost(action, body) {
+  if (!LIVE) return localOp(action, body);
+  const payload = Object.assign({ action, passcode: auth.pass, pin: auth.pin }, body);
+  const j = GAS ? await gasCall(payload) : await (await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })).json();
+  if (j.error) throw Object.assign(new Error(j.error), { code: j.error });
+  if (j.data) { DB = normalize(j.data); render(); }
+  return j;
+}
+/* Same rules the Google Apps Script runs, so the preview behaves like the live board. */
+function localOp(action, b) {
+  if (action === 'verifyManager') { if (String(b.pin) !== '1234') throw Object.assign(new Error('bad_pin'), { code: 'bad_pin' }); return { ok: true }; }
+  if (action === 'publish') { if (b.inventory) { DB.inventory = b.inventory; DB.firstLoad = false; } if (b.sales) DB.sales = b.sales; Object.assign(DB.config, b.config || {}); autoSold(DB); }
+  if (action === 'setHold') { DB.holds = DB.holds.filter(h => h.vin !== b.hold.vin); if (!b.hold.clear) DB.holds.push(b.hold); }
+  if (action === 'setUnitMeta') { const u = DB.inventory.find(x => x.vin === b.vin); if (u) ['location', 'push', 'pushNote', 'status', 'soldOn', 'soldBy', 'reserved', 'reservedFor', 'reservedAt', 'mgrNote', 'spot', 'locAt', 'pdi', 'since', 'arrivedOn', 'eta', 'buyer', 'dealType', 'lender', 'dealNo', 'taxCredit'].forEach(k => { if (k in b) u[k] = b[k]; }); }
+  if (action === 'setConfig') Object.assign(DB.config, b.config);
+  if (action === 'setDealCheck') { DB.checks = DB.checks || {}; const c = DB.checks[b.key] = DB.checks[b.key] || {}; c[b.field] = b.value; c.by = b.by; c.at = nowIso(); }
+  local.save(); render(); return { ok: true };
+}
+/* A stock # logged as sold in the NC Sales Log flips that car to Sold. */
+function autoSold(db) {
+  const byStock = new Map(db.inventory.map(u => [String(u.stock || '').toUpperCase(), u]));
+  for (const d of db.sales) {
+    if (d.type !== 'New' || d.status === 'Unwound' || !d.stock) continue;
+    const key = String(d.stock).toUpperCase().trim();
+    const u = byStock.get(key) || db.inventory.find(x => x.vin && key.length >= 6 && x.vin.endsWith(key));
+    if (u && u.status !== 'S') { u.status = 'S'; u.soldOn = d.date; u.soldBy = [d.sp1, d.sp2].filter(Boolean).join(' / '); }
+    if (u) { if (d.dealNo && !u.dealNo) u.dealNo = d.dealNo; if (d.cust && !u.buyer) u.buyer = d.cust; }
+  }
+}
+async function refresh(quiet) {
+  if (!LIVE) return;
+  try { DB = normalize(await apiGet()); localStorage.setItem(LS('cache'), JSON.stringify(DB)); render(); }
+  catch (e) { if (e.code === 'bad_passcode') { localStorage.removeItem(LS('pass')); auth.pass = ''; gate(); } else if (!quiet) toast('Could not reach the board. Showing the last copy.'); }
+}
+
+/* ===== 4. Who is using it ===== */
+let me = localStorage.getItem(LS('me')) || '';
+function gate() {
+  const g = document.createElement('div'); g.className = 'gate';
+  g.innerHTML = '<form class="box"><h2>Group 1 Acura Sugar Land</h2><p style="color:var(--muted);margin:0">Private, team use only. Enter the password.</p><input id="gPass" type="password" autocomplete="off" aria-label="Password" style="border:1px solid var(--line);border-radius:10px;padding:12px;font-size:18px;background:var(--panel);color:var(--ink)"><button class="btn primary" type="submit">Open</button><p id="gErr" style="color:var(--a5);margin:0;min-height:1.2em"></p></form>';
+  document.body.append(g); g.querySelector('input').focus();
+  g.querySelector('form').onsubmit = async e => {
+    e.preventDefault(); auth.pass = $('gPass').value.trim(); $('gErr').textContent = 'Checking...';
+    try { DB = normalize(await apiGet()); localStorage.setItem(LS('pass'), auth.pass); g.remove(); render(); startPolling(); }
+    catch (err) { $('gErr').textContent = err.code === 'bad_passcode' ? 'That password is not right.' : 'Could not reach the board. Check your connection.'; }
+  };
+}
+function askName(cb) {
+  sheet('<h3>What is your name?</h3><p>It shows on holds you place so nobody chases the same keys.</p><div class="field"><input id="nmIn" value="' + esc(me) + '" autocomplete="name" aria-label="Your name"></div><div class="row"><button class="btn" data-x>Cancel</button><button class="btn primary" data-ok>Save</button></div>', (sh, close) => {
+    sh.querySelector('[data-x]').onclick = close;
+    sh.querySelector('[data-ok]').onclick = () => { const v = titleCase($('nmIn').value); if (!v) return; me = v; localStorage.setItem(LS('me'), me); close(); cb && cb(); };
+  });
+}
+
+/* ===== 5. View state ===== */
+const S = { tab: 'lot', store: 'SL', status: 'H', model: new Set(), trim: new Set(), year: new Set(), drive: new Set(), ext: new Set(), int: new Set(), seg: null, q: '', sort: 'push', onlyNew: false, onlyPush: false, month: null, dealF: 'All', lbSort: 'units', dq: '' };
+try { const s = JSON.parse(localStorage.getItem(LS('view')) || '{}'); ['store', 'status', 'sort', 'tab'].forEach(k => { if (s[k]) S[k] = s[k]; }); } catch (e) {}
+const saveView = () => { try { localStorage.setItem(LS('view'), JSON.stringify({ store: S.store, status: S.status, sort: S.sort, tab: S.tab })); } catch (e) {} };
+const isMgr = () => !!auth.pin;
+/* Sold tab shows this month and last month only. */
+const soldFrom = () => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); return isoLocal(d); };
+const soldShown = u => u.status === 'S' && (u.soldOn || '9') >= soldFrom();
+
+/* ===== 6. Lot Finder ===== */
+const cfg = () => DB.config;
+const age = u => u.since ? Math.max(0, dayDiff(u.since, todayStr())) : null;
+const bucket = n => BUCKETS.find(b => n <= b.max);
+const activeHold = u => DB.holds.find(h => h.vin === u.vin && (!h.expiresAt || h.expiresAt > nowIso()));
+const isPush = u => u.status === 'H' && (u.push === 1 || (u.pushNote && u.push !== -1) || (u.push !== -1 && age(u) != null && age(u) >= cfg().pushDays));
+let _hasOlder = null, _hoKey = null;
+const hasOlder = () => { const k = DB.inventory.length + '|' + cfg().reportDate; if (k !== _hoKey) { _hoKey = k; _hasOlder = DB.inventory.some(u => u.first && u.first < cfg().reportDate); } return _hasOlder; };
+const isNew = u => !!u.first && u.first === cfg().reportDate && hasOlder();
+const onHoldish = u => !!activeHold(u) || !!u.presold || !!u.client || !!u.reserved;
+function inStatus(u) {
+  if (S.status === 'S') return soldShown(u);
+  if (u.status === 'S') return false;
+  if (S.status === 'ALL') return true;
+  if (S.status === 'H') return u.status === 'H';
+  if (S.status === 'I') return u.status === 'A' || u.status === 'T';
+  if (S.status === 'D') return onHoldish(u);
+  return true;
+}
+function matchQ(u) {
+  if (!S.q) return true; const hay = [u.stock, u.vin, u.model, u.trim, u.drive, u.year, u.ext, u.int, u.note, u.location, u.spot, u.pushNote, u.trip ? 'trip ' + u.trip.no : ''].join(' ').toLowerCase();
+  return S.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+const segOf = u => u.status === 'S' ? u.model + '|S' : u.status === 'H' ? u.model + '|' + (age(u) == null ? '' : bucket(age(u)).k) : u.model + '|' + u.status;
+function pool(skip) {
+  return DB.inventory.filter(u => u.store === S.store && inStatus(u) && matchQ(u) && (!S.onlyNew || isNew(u)) && (!S.onlyPush || isPush(u))
+    && (skip === 'model' || !S.model.size || S.model.has(u.model))
+    && (skip === 'trim' || !S.trim.size || S.trim.has(u.trim))
+    && (skip === 'year' || !S.year.size || S.year.has(String(u.year)))
+    && (skip === 'drive' || !S.drive.size || S.drive.has(u.drive))
+    && (skip === 'ext' || !S.ext.size || S.ext.has(base(u.ext)))
+    && (skip === 'int' || !S.int.size || S.int.has(base(u.int)))
+    && (skip === 'seg' || !S.seg || segOf(u) === S.seg));
+}
+const tally = (arr, f) => { const m = new Map(); arr.forEach(u => { const k = f(u); if (k == null || k === '') return; m.set(k, (m.get(k) || 0) + 1); }); return m; };
+function chips(el, key, vals, swMap) {
+  el.textContent = '';
+  for (const [v, c] of vals) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (key === 'model' ? ' model' : '');
+    b.setAttribute('aria-pressed', S[key].has(v));
+    if (key === 'model') { b.style.setProperty('--mc', MC[v]); const s = document.createElement('span'); s.className = 'sw'; s.style.background = MC[v]; s.style.border = '0'; b.append(s); }
+    if (swMap) { const s = document.createElement('span'); s.className = 'sw'; s.style.background = hex(v, swMap); b.append(s); }
+    b.append(document.createTextNode(v)); const n = document.createElement('span'); n.className = 'c'; n.textContent = c; b.append(n);
+    b.onclick = () => { S[key].has(v) ? S[key].delete(v) : S[key].add(v); S.seg = null; render(); };
+    el.append(b);
+  }
+}
+function renderChart() {
+  const list = pool('seg'), inc = S.status === 'I', sold = S.status === 'S';
+  $('chartTitle').textContent = sold ? 'Sold or gone by model' : inc ? 'Incoming by model' : 'Days on the lot by model' + (S.status === 'H' ? '' : ' (on the lot only)');
+  const segs = sold ? [{ k: 'S', lab: 'Sold / gone', c: 'var(--a1)' }] : inc ? INB : BUCKETS;
+  const lg = $('legend'); lg.textContent = ''; segs.forEach(s => { const sp = document.createElement('span'); const i = document.createElement('i'); i.style.background = s.c; sp.append(i, s.lab); lg.append(sp); });
+  if (!sold && !inc) { const sp = document.createElement('span'); sp.className = 'int-only'; sp.textContent = 'Push at ' + cfg().pushDays + '+ days'; lg.append(sp); }
+  const bars = $('bars'); bars.textContent = '';
+  const src = inc || sold ? list : list.filter(u => u.status === 'H');
+  const max = Math.max(1, ...MODELS.map(m => src.filter(u => u.model === m).length));
+  for (const m of MODELS) {
+    const mine = src.filter(u => u.model === m);
+    const row = document.createElement('div'); row.className = 'bar';
+    const lab = document.createElement('div'); lab.className = 'lab'; const i = document.createElement('i'); i.style.background = MC[m]; const t = document.createElement('span'); t.textContent = m; lab.append(i, t);
+    const tr = document.createElement('div'); tr.className = 'track';
+    const inner = document.createElement('div'); inner.style.cssText = 'display:flex;height:100%;width:' + (mine.length / max * 100) + '%';
+    for (const s of segs) {
+      const n = mine.filter(u => sold ? true : inc ? u.status === s.k : (age(u) != null && bucket(age(u)).k === s.k)).length;
+      if (!n) continue;
+      const key = m + '|' + s.k; const b = document.createElement('button'); b.type = 'button';
+      b.style.cssText = 'flex:' + n + ' 1 0;background:' + s.c; b.textContent = n; b.title = m + ', ' + s.lab + ': ' + n;
+      b.setAttribute('aria-label', m + ', ' + s.lab + ': ' + n + ' cars'); b.setAttribute('aria-pressed', S.seg === key);
+      b.onclick = () => { S.seg = S.seg === key ? null : key; render(); }; inner.append(b);
+    }
+    tr.append(inner); const tot = document.createElement('div'); tot.className = 'tot'; tot.textContent = mine.length;
+    row.append(lab, tr, tot); bars.append(row);
+  }
+}
+function pitchText(u) {
+  return [u.year || 2026, 'Acura', u.model, u.trim, u.drive].filter(Boolean).join(' ') + '\n' + base(u.ext) + ' / ' + base(u.int) + ' interior' + '\nStock ' + u.stock + (u.store === 'SW' ? ' (at our Southwest Houston store)' : '') + (u.status === 'H' ? '' : u.eta ? '\nArriving about ' + fmt(u.eta) : '\nIncoming');
+}
+function card(u) {
+  const el = document.createElement('article'); el.className = 'card' + (isPush(u) ? ' pushed' : '');
+  el.style.setProperty('--paint', hex(u.ext, PAINT)); el.style.setProperty('--mc', MC[u.model] || 'var(--ink)');
+  const a = age(u), onLot = u.status === 'H', b = onLot && a != null ? bucket(a) : null, isSold = u.status === 'S';
+  const dts = isSold && u.since && u.soldOn ? Math.max(0, dayDiff(u.since, u.soldOn)) : null;
+  const ageBox = isSold ? `<div class="age" style="--agec:var(--a1)"><b>${u.soldOn ? fmt(u.soldOn) : '?'}</b><span>SOLD</span></div>`
+    : onLot ? `<div class="age" style="--agec:${b ? b.c : 'var(--muted)'}"><b>${a ?? '?'}</b><span>DAYS</span></div>`
+    : `<div class="age" style="--agec:${u.status === 'T' ? 'var(--t1)' : 'var(--t2)'}"><b>${u.eta ? fmt(u.eta) : 'TBD'}</b><span>${u.status === 'T' ? 'ETA' : 'ASSIGNED'}</span></div>`;
+  const h = activeHold(u);
+  const flags = [];
+  if (u.store === 'SW') flags.push('<span class="flag hold">At SW Houston store</span>');
+  if (!isSold && progLines(u.model).length) flags.push('<span class="flag ppo">$ ' + esc(u.model) + ' programs</span>');
+  if (isPush(u) && !isSold) flags.push('<span class="flag push">PUSH' + (a != null && a >= cfg().pushDays ? ' · ' + a + ' days' : '') + '</span>');
+  if (isNew(u) && !isSold) flags.push('<span class="flag new">New this update</span>');
+  if (u.src === 'web' && !u.ext && !isSold) flags.push('<span class="flag note">Just showed up on our website. Color fills in on the next factory report</span>');
+  if (isSold && u.soldSrc === 'website') flags.push('<span class="flag note">Came off our website</span>');
+  if (isSold && u.soldSrc === 'fi') flags.push('<span class="flag note">Logged in the F&amp;I log</span>');
+  if (u.trip && !isSold) { const t = u.trip, due = u.status !== 'H' && t.date < todayStr();
+    if (u.status === 'H') { if (t.kind === 'Delivered' && u.since && dayDiff(u.since, todayStr()) <= 3) flags.push('<span class="flag new">&#128666; Just delivered by truck &middot; ' + fmt(u.since) + '</span>'); }
+    else flags.push('<span class="flag ' + (due ? 'push' : 'note') + '">&#128666; ' + (t.kind === 'Picked up' ? 'On the truck' : 'Truck planned') + ' &middot; trip ' + esc(t.no) + ' &middot; ' + fmt(t.date) + (due ? ' &middot; here yet? Manager: tap Arrived' : '') + '</span>'); }
+  if (!isSold && onLot && u.store === 'SL') { if (u.pdi) flags.push('<span class="flag pdi">&#10003; PDI done ' + fmt(u.pdi) + '</span>'); else if (a != null && a <= PDI_DAYS) flags.push('<button type="button" class="flag pdi-no" data-a="pdi">Arrived, PDI not done' + (isMgr() ? ' &middot; tap when done' : '') + '</button>'); }
+  if (!isSold && onLot && (u.location || isMgr())) flags.push(u.location ? '<button type="button" class="flag loc" data-a="loc">&#128205; ' + esc(locText(u)) + (u.locAt ? ' <small>' + fmt(u.locAt) + '</small>' : '') + '</button>' : '<button type="button" class="flag loc unset mgr-only" data-a="loc">&#128205; Set location</button>');
+  if (u.dmg) flags.push('<span class="flag dmg">Damage disclosure</span>');
+  if (u.recall) flags.push('<span class="flag recall">Open recall (not a stop sale)</span>');
+  if (u.presold || u.client) flags.push('<span class="flag hold">' + (u.client ? 'Hold: ' + esc(u.client) : 'Presold') + '</span>');
+  if (u.ppo) flags.push('<span class="flag ppo">Accessories added</span>');
+  if (u.note) flags.push('<span class="flag note int-only">' + esc(u.note) + '</span>');
+  if (isSold && u.soldBy) flags.push('<span class="flag note int-only">Sold by ' + esc(u.soldBy) + '</span>');
+  const holdBar = h && !isSold ? `<div class="holdbar"><span>${esc(h.holdType)}${': ' + esc(h.salesperson)}</span><small>${(h.note ? esc(h.note) + ' · ' : '') + 'until ' + new Date(h.expiresAt).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' })}</small></div>` : '';
+  const dealBar = u.pushNote && !isSold ? `<div class="dealbar">&#9733; DEAL: ${esc(u.pushNote)}</div>` : '';
+  const resBar = u.reserved && !isSold ? `<div class="resbar"><span>Deal working${u.reservedFor ? ': ' + esc(u.reservedFor) : ''}</span>${u.reservedAt ? '<small>since ' + fmt(u.reservedAt) + '</small>' : ''}</div>` : '';
+  el.innerHTML = `<div class="paint"></div>${resBar}${dealBar}${holdBar}<div class="body">
+  <div class="c-top"><div><div class="c-model"><em>${esc(u.model)}</em> ${esc(u.trim)}</div><div class="c-trim">${u.year || ''} &middot; ${esc(u.drive)} &middot; ${esc(u.trans)}${onLot || isSold ? '' : ' &middot; ' + (u.status === 'T' ? (u.shipped ? 'shipped ' + fmt(u.shipped) : 'in transit') : 'not shipped yet')}</div></div>${ageBox}</div>
+  <div class="colors"><div class="col"><span class="sw" style="background:${hex(u.ext, PAINT)}"></span><div><small>Paint</small><strong>${esc(base(u.ext))}${ccTag(u.ext)}</strong></div></div>
+  <div class="col"><span class="sw" style="background:${hex(u.int, INT)}"></span><div><small>Interior</small><strong>${esc(base(u.int))}${ccTag(u.int)}</strong></div></div></div>
+  ${flags.length ? '<div class="specs">' + flags.join('') + '</div>' : ''}
+  ${u.mgrNote && !isSold ? '<div class="mgrnote"><b>Manager note:</b> ' + esc(u.mgrNote) + '</div>' : ''}
+  ${isSold && isMgr() && (u.dealType || u.lender || u.buyer || u.dealNo || u.taxCredit) ? '<div class="mgrnote"><b>Sale:</b> ' + esc([u.dealType, u.lender, u.buyer, u.dealNo ? 'deal ' + u.dealNo : '', u.taxCredit ? 'lease tax credit' : ''].filter(Boolean).join(' &middot; ')).replace(/&amp;middot;/g, '&middot;') + '</div>' : ''}
+  <div class="ids"><div><div class="stk">${esc(u.stock || '')}</div><div class="store">${STORE[u.store]}${isSold ? (dts != null ? ' &middot; sold after ' + dts + ' days' : '') : onLot && u.since ? ' &middot; received ' + fmt(u.since) + ' (' + age(u) + ' days)' : ''}</div></div>
+  <button type="button" class="copy mono" data-a="vin" aria-label="Copy VIN ${esc(u.vin)}">${esc(u.vin.slice(-8))} &#x29C9;</button></div>
+  <div class="actions"><button type="button" class="copy" data-a="pitch">Copy pitch</button>${isSold ? '' : '<button type="button" class="copy int-only" data-a="hold">' + (h ? 'Change hold' : 'Hold / Demo') + '</button>'}<button type="button" class="copy mgr-only int-only" data-a="edit">Manager edit</button></div></div>`;
+  el.querySelector('[data-a=vin]').onclick = () => copyText(u.vin, 'Copied VIN ' + u.vin);
+  el.querySelector('[data-a=pitch]').onclick = () => copyText(pitchText(u), 'Copied. Paste it into a text.');
+  const hb = el.querySelector('[data-a=hold]'); if (hb) hb.onclick = () => holdSheet(u);
+  el.querySelector('[data-a=edit]').onclick = () => editSheet(u);
+  const pb = el.querySelector('[data-a=pdi]'); if (pb) pb.onclick = () => isMgr() ? pdiSheet(u) : toast('Ask a manager. The PDI is not marked done yet.');
+  const lb = el.querySelector('[data-a=loc]'); if (lb) lb.onclick = () => isMgr() ? locSheet(u) : lotMap(u.location);
+  return el;
+}
+function holdSheet(u) {
+  if (!me) return askName(() => holdSheet(u));
+  const h = activeHold(u);
+  sheet(`<h3>Hold ${esc(u.model)} ${esc(u.trim)} &middot; ${esc(u.stock)}</h3><p>Everyone sees this right away, so nobody chases the same keys. Placing it as <b>${esc(me)}</b> <button class="btn sm" data-nm type="button">Not you?</button></p>
+  <div class="grid2"><div class="field"><label for="hT">Type</label><select id="hT"><option>On Demo</option><option>Customer Hold</option></select></div>
+  <div class="field"><label for="hD">For</label><select id="hD"><option value="3">3 hours</option><option value="24">Until tomorrow</option><option value="48">2 days</option></select></div></div>
+  <div class="field"><label for="hN">Note (optional)</label><input id="hN" maxlength="60" placeholder="Customer first name or appointment time"></div>
+  <div class="row">${h ? '<button class="btn" data-clr type="button">Clear hold</button>' : ''}<button class="btn" data-x type="button">Cancel</button><button class="btn primary" data-ok type="button">Save hold</button></div>`, (sh, close) => {
+    if (h) { $('hT').value = h.holdType; $('hN').value = h.note || ''; }
+    $('hT').onchange = () => { $('hD').value = $('hT').value === 'On Demo' ? '3' : '24'; };
+    sh.querySelector('[data-nm]').onclick = () => { close(); askName(() => holdSheet(u)); };
+    sh.querySelector('[data-x]').onclick = close;
+    const send = async (hold, msg) => { try { await apiPost('setHold', { hold }); if (!LIVE) render(); toast(msg); close(); } catch (e) { toast('Could not save. Try again.'); } };
+    const c = sh.querySelector('[data-clr]'); if (c) c.onclick = () => send({ vin: u.vin, clear: true }, 'Hold cleared');
+    sh.querySelector('[data-ok]').onclick = () => send({ vin: u.vin, stock: u.stock, holdType: $('hT').value, salesperson: me, note: $('hN').value.trim(), updatedAt: nowIso(), expiresAt: new Date(Date.now() + (+$('hD').value) * 36e5).toISOString() }, 'Hold saved');
+  });
+}
+function editSheet(u) {
+  if (!isMgr()) return pinSheet(() => editSheet(u));
+  const sold = u.status === 'S';
+  sheet(`<h3>${esc(u.model)} ${esc(u.trim)} &middot; ${esc(u.stock)}</h3>
+  <div class="field inline"><input type="checkbox" id="eR"><label for="eR"><b>Deal working / reserved</b>: everyone sees this car is spoken for</label></div>
+  <div class="grid2"><div class="field"><label for="eRF">Working it (salesperson)</label><input id="eRF" maxlength="40" placeholder="Example: Carl"></div>
+  <div class="field"><label for="eL">Lot location</label><select id="eL"><option value="">Not set</option>${locs().concat(u.location && !locs().includes(u.location) ? [u.location] : []).map(l => '<option>' + esc(l) + '</option>').join('')}</select></div></div>
+  <div class="field"><label for="eSp">Spot (row, near what)</label><input id="eSp" maxlength="60" placeholder="Example: row 2 by the flag pole"></div>
+  <div class="field"><label for="eM">Manager note (everyone sees it)</label><input id="eM" maxlength="120" placeholder="Example: at the bank, waiting on approval. First names only."></div>
+  <div class="field"><label for="eN">Deal on this unit, to move it (everyone sees it)</label><input id="eN" maxlength="80" placeholder="Example: $500 spiff + $1,000 off this weekend"></div>
+  <div class="field"><label for="eP">Push</label><select id="eP"><option value="0">Automatic (${cfg().pushDays}+ days, or when it has a deal)</option><option value="1">Push this car</option><option value="-1">Don't push</option></select></div>
+  ${sold ? '' : '<div class="field"><label for="eS">Mark sold or gone (salesperson, optional)</label><input id="eS" placeholder="Leave empty if not sold"></div>'}
+  <h4 style="margin:10px 0 4px">Sale details <small style="font-weight:500;color:var(--muted)">managers only</small></h4>
+  <div class="grid2"><div class="field"><label for="eDT">Deal type</label><select id="eDT"><option value="">Not set</option><option>Lease</option><option>Finance (AFS)</option><option>Outside finance</option><option>Cash</option><option>Balloon (Leadership)</option></select></div>
+  <div class="field"><label for="eLn">Lender</label><input id="eLn" list="lenders" maxlength="40" placeholder="AFS, Chase, credit union..."><datalist id="lenders"><option>AFS</option><option>Chase</option><option>Capital One</option><option>Wells Fargo</option><option>Bank of America</option><option>Ally</option><option>TD Auto</option><option>Truist</option><option>Credit union</option></datalist></div></div>
+  <div class="grid2"><div class="field"><label for="eB">Customer</label><input id="eB" maxlength="40" placeholder="From the sales log, or type it"></div>
+  <div class="field"><label for="eDN">Deal #</label><input id="eDN" maxlength="12"></div></div>
+  ${u.status === 'H' ? '<div class="field inline"><input type="checkbox" id="ePDI"><label for="ePDI"><b>PDI done</b> (car is here and ready to show)</label></div>' : ''}
+  <div class="field inline"><input type="checkbox" id="eTC"><label for="eTC"><b>Lease tax credit used</b> on this deal (counts toward this month's credits)</label></div>
+  <div class="row"><button class="btn" data-x type="button">Cancel</button>${sold || u.status === 'H' ? '' : '<button class="btn" data-arr type="button">Arrived on lot</button>'}${sold ? '' : '<button class="btn" data-sold type="button">Mark sold</button>'}<button class="btn primary" data-ok type="button">Save</button></div>`, (sh, close) => {
+    $('eR').checked = !!u.reserved; $('eRF').value = u.reservedFor || ''; $('eL').value = u.location || ''; $('eSp').value = u.spot || ''; $('eM').value = u.mgrNote || '';
+    $('eP').value = String(u.push || 0); $('eN').value = u.pushNote || '';
+    $('eDT').value = u.dealType || ''; $('eLn').value = u.lender || ''; $('eB').value = u.buyer || ''; $('eDN').value = u.dealNo || ''; $('eTC').checked = !!u.taxCredit; if ($('ePDI')) $('ePDI').checked = !!u.pdi;
+    const sale = () => ({ dealType: $('eDT').value, lender: $('eLn').value.trim(), buyer: titleCase($('eB').value), dealNo: $('eDN').value.trim(), taxCredit: $('eTC').checked ? 1 : 0, ...($('ePDI') ? { pdi: $('ePDI').checked ? (u.pdi || todayStr()) : '' } : {}) });
+    sh.querySelector('[data-x]').onclick = close;
+    const send = async (body, msg) => { try { await apiPost('setUnitMeta', Object.assign({ vin: u.vin }, body)); render(); toast(msg); close(); } catch (e) { toast(e.code === 'bad_pin' ? 'Manager PIN expired. Unlock again.' : 'Could not save. Try again.'); } };
+    sh.querySelector('[data-ok]').onclick = () => { const r = $('eR').checked;
+      send({ reserved: r ? 1 : 0, reservedFor: r ? titleCase($('eRF').value) : '', reservedAt: r ? (u.reserved ? u.reservedAt : todayStr()) : '', location: $('eL').value, spot: $('eSp').value.trim(), locAt: $('eL').value !== (u.location || '') || $('eSp').value.trim() !== (u.spot || '') ? todayStr() : (u.locAt || ''), mgrNote: $('eM').value.trim(), push: +$('eP').value, pushNote: $('eN').value.trim(), ...sale() }, 'Saved'); };
+    const ar = sh.querySelector('[data-arr]'); if (ar) ar.onclick = () => send({ status: 'H', since: todayStr(), arrivedOn: todayStr(), eta: null, location: $('eL').value }, 'Marked arrived. Days on lot start today');
+    const s = sh.querySelector('[data-sold]'); if (s) s.onclick = () => send({ status: 'S', soldOn: todayStr(), soldBy: titleCase($('eS').value), reserved: 0, ...sale() }, 'Marked sold');
+  });
+}
+function renderLot() {
+  renderProgs();
+  document.querySelectorAll('#storeSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.store === S.store));
+  document.querySelectorAll('#statusSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.status === S.status));
+  const inv = DB.inventory;
+  $('nSL').textContent = inv.filter(u => u.store === 'SL' && inStatus(u)).length;
+  $('nSW').textContent = inv.filter(u => u.store === 'SW' && inStatus(u)).length;
+  const st = inv.filter(u => u.store === S.store);
+  $('nH').textContent = st.filter(u => u.status === 'H').length; $('nI').textContent = st.filter(u => u.status === 'A' || u.status === 'T').length;
+  $('nD').textContent = st.filter(u => u.status !== 'S' && onHoldish(u)).length; $('nALL').textContent = st.filter(u => u.status !== 'S').length; $('nS').textContent = st.filter(soldShown).length;
+  $('nNew').textContent = st.filter(u => inStatus(u) && isNew(u)).length; $('onlyNew').checked = S.onlyNew;
+  $('nPush').textContent = st.filter(u => isPush(u)).length; $('onlyPush').checked = S.onlyPush;
+  const cnt = (key, f) => [...tally(pool(key), f)].sort((a, b) => b[1] - a[1]);
+  chips($('fModel'), 'model', MODELS.map(m => [m, pool('model').filter(u => u.model === m).length]).filter(x => x[1] || S.model.has(x[0])));
+  chips($('fTrim'), 'trim', cnt('trim', u => u.trim));
+  const yrs = cnt('year', u => u.year ? String(u.year) : null).sort((a, b) => b[0] - a[0]); chips($('fYear'), 'year', yrs); $('rowYear').hidden = yrs.length < 2 && !S.year.size;
+  chips($('fDrive'), 'drive', cnt('drive', u => u.drive));
+  chips($('fExt'), 'ext', cnt('ext', u => base(u.ext)), PAINT);
+  chips($('fInt'), 'int', cnt('int', u => base(u.int)), INT);
+  renderChart();
+  const list = pool();
+  const onFirst = (a, b) => (a.status === 'H' ? 0 : 1) - (b.status === 'H' ? 0 : 1);
+  const by = {
+    push: (a, b) => onFirst(a, b) || (isPush(b) - isPush(a)) || (a.since || '9').localeCompare(b.since || '9') || (a.eta || '9').localeCompare(b.eta || '9'),
+    old: (a, b) => onFirst(a, b) || (a.since || '9').localeCompare(b.since || '9') || (a.eta || '9').localeCompare(b.eta || '9'),
+    new: (a, b) => onFirst(a, b) || (b.since || '').localeCompare(a.since || '') || (a.eta || '9').localeCompare(b.eta || '9'),
+    eta: (a, b) => -onFirst(a, b) || (a.eta || '9').localeCompare(b.eta || '9'),
+    model: (a, b) => MODELS.indexOf(a.model) - MODELS.indexOf(b.model) || a.trim.localeCompare(b.trim) || (a.since || '9').localeCompare(b.since || '9')
+  };
+  list.sort(S.status === 'S' ? (a, b) => (b.soldOn || '').localeCompare(a.soldOn || '') : (by[S.sort] || by.push));
+  const label = S.status === 'H' ? 'on the lot' : S.status === 'I' ? 'incoming' : S.status === 'S' ? 'sold or gone' : S.status === 'D' ? 'on hold or demo' : 'cars';
+  $('count').innerHTML = `${list.length} ${label}<small>${STORE[S.store]}${S.store === 'SW' ? ' (other store)' : ''}${S.seg ? ' &middot; chart filter on' : ''}</small>`;
+  const g = $('grid'); g.textContent = '';
+  if (!list.length) {
+    const qq = (S.q || '').toUpperCase().replace(/\s/g, ''), dv = decodeVin(qq), other = qq.length >= 6 ? DB.inventory.find(u => u.store !== S.store && (u.vin || '').endsWith(qq)) : null;
+    let msg = 'No cars match. Tap Clear, or try the other store.';
+    if (other) msg = `${esc(other.stock)} is a ${other.year || ''} ${esc(other.model)} ${esc(other.trim)} at ${STORE[other.store]} (${other.status === 'S' ? 'sold' : other.status === 'H' ? 'in stock' : 'incoming'}). Switch stores to see it.`;
+    else if (dv) msg = `VIN ${esc(dv.vin)} decodes to a ${dv.year || ''} ${esc(dv.model || 'Acura')} ${esc(dv.trim || '')} ${esc(dv.drive || '')} ${dv.trans ? '(' + dv.trans + ')' : ''}, stock ${esc(dv.stock)}${dv.plant ? ', built in ' + dv.plant : ''}. It is not on the board at either store.`;
+    g.innerHTML = '<div class="empty">' + msg + '</div>'; return; }
+  const frag = document.createDocumentFragment(); list.forEach(u => frag.append(card(u))); g.append(frag);
+}
+
+/* ===== 7. Sales Board (units only, from the NC and UC sales logs) ===== */
+function months() {
+  const set = new Set(DB.sales.map(d => d.month).filter(Boolean)); set.add(monthKey(todayStr()));
+  const start = BOARD_START; return [...set].filter(m => m >= start).sort().reverse();
+}
+function credit(d) { return d.sp2 && d.sp2 !== d.sp1 ? 0.5 : 1; }
+const n1 = v => (Math.round(v * 10) / 10).toString();
+const BUDGET_LINES = [['New', 'New total'], ['MDX', 'MDX'], ['RDX', 'RDX'], ['ADX', 'ADX'], ['Integra', 'Integra'], ['Used', 'Used total']];
+function budgetFor(m) { const b = (cfg().budgets || {})[m] || {}; return Object.assign({ New: cfg().newGoal, Used: cfg().usedGoal }, b); }
+const modelOf = d => { const m = String(d.vehicle || '').match(/\b(MDX|RDX|ADX|Integra|TLX|ZDX)\b/i); return m ? (m[1].toLowerCase() === 'integra' ? 'Integra' : m[1].toUpperCase()) : null; };
+/* Store is closed Sundays, so selling days are Monday to Saturday. */
+function sellingDays(m) {
+  const [y, mo] = m.split('-').map(Number), dim = new Date(y, mo, 0).getDate(), today = todayStr();
+  let total = 0, left = 0;
+  for (let d = 1; d <= dim; d++) { const dt = new Date(y, mo - 1, d); if (dt.getDay() === 0) continue; total++; if (isoLocal(dt) >= today) left++; }
+  return { total, left, used: total - left };
+}
+const CHECKS = [['link', 'AcuraLink set up'], ['survey', 'Went over survey'], ['thanks', 'Thank-you email']];
+const dealKey = d => String(d.dealNo || d.stock || d.id);
+const checksOf = d => (DB.checks || {})[dealKey(d)] || {};
+const checkDone = d => CHECKS.every(([k]) => checksOf(d)[k]);
+/* Texas lease tax credits (managers only): from the NC log's TAX CREDIT column, the deal log toggle, or the car's sale details. */
+const tcOf = d => { const c = checksOf(d); return c.tc != null ? !!c.tc : !!d.tc; };
+function tcUsed(m) {
+  const deals = DB.sales.filter(d => d.month === m && d.type === 'New' && d.status !== 'Unwound' && tcOf(d)), stocks = new Set(deals.map(d => String(d.stock).toUpperCase()));
+  const extra = DB.inventory.filter(u => u.taxCredit && (u.soldOn || '').slice(0, 7) === m && !stocks.has(String(u.stock).toUpperCase()));
+  return deals.length + extra.length;
+}
+/* Counted from the TAX CREDIT column in the NC sales log, Apr 2023 to Oct 2026 (Feb/Mar 2025 tabs had no column). */
+const TC_HIST = { '2023-04': 8, '2023-05': 10, '2023-06': 12, '2023-07': 11, '2023-08': 12, '2023-09': 18, '2023-10': 12, '2023-11': 16, '2023-12': 7, '2024-01': 10, '2024-02': 8, '2024-03': 13, '2024-04': 14, '2024-05': 15, '2024-06': 18, '2024-07': 10, '2024-08': 21, '2024-09': 16, '2024-10': 14, '2024-11': 13, '2024-12': 22, '2025-01': 15, '2025-04': 18, '2025-05': 18, '2025-06': 20, '2025-07': 13, '2025-08': 16, '2025-09': 21, '2025-10': 17, '2025-11': 16, '2025-12': 22, '2026-01': 14, '2026-02': 19, '2026-03': 18, '2026-04': 6, '2026-05': 11, '2026-06': 13, '2026-07': 12, '2026-08': 7, '2026-09': 10, '2026-10': 4 };
+function tcHistNote(m) {
+  const ks = Object.keys(TC_HIST).sort(), last = ks.filter(k => k < m).slice(-12), avg = last.length ? last.reduce((a, k) => a + TC_HIST[k], 0) / last.length : 0;
+  const all = ks.reduce((a, k) => a + TC_HIST[k], 0) / ks.length, same = ks.filter(k => k.slice(5) === m.slice(5)).map(k => TC_HIST[k]);
+  return 'Log history: ' + avg.toFixed(1) + ' a month over the last 12 logged months, ' + all.toFixed(1) + ' since Apr 2023' + (same.length ? ', past ' + monthName(m).split(' ')[0] + 's: ' + same.join(', ') : '');
+}
+function renderBoard() {
+  const ms = months(); if (!S.month || !ms.includes(S.month)) S.month = ms[0];
+  const sel = $('monthSel'); sel.innerHTML = ms.map(m => `<option value="${m}">${monthName(m)}</option>`).join(''); sel.value = S.month;
+  document.querySelectorAll('#dealSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === S.dealF));
+  document.querySelectorAll('#lbSort button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === S.lbSort));
+  const all = DB.sales.filter(d => d.month === S.month);
+  const live = all.filter(d => d.status !== 'Unwound');
+  const f = S.dealF;
+  const view = live.filter(d => f === 'All' || (f === 'New' || f === 'Used' ? d.type === f : d.status === f));
+  const nNew = live.filter(d => d.type === 'New').length, nUsed = live.filter(d => d.type === 'Used').length;
+  const pend = live.filter(d => d.status === 'Pending').length;
+  const bud = budgetFor(S.month);
+  const goal = f === 'Used' ? bud.Used : f === 'New' ? bud.New : bud.New + bud.Used;
+  const tot = f === 'Used' ? nUsed : f === 'New' ? nNew : nNew + nUsed;
+  const sd = sellingDays(S.month), isCur = S.month === monthKey(todayStr()), past = S.month < monthKey(todayStr());
+  const usedDays = past ? sd.total : sd.used;
+  const proj = usedDays ? Math.round(tot / usedDays * sd.total) : tot;
+  const pct = goal ? Math.min(100, tot / goal * 100) : 0, pacePct = usedDays / sd.total * 100;
+  const cls = !isCur ? '' : tot / Math.max(1, goal) >= usedDays / sd.total ? '' : tot / Math.max(1, goal) >= usedDays / sd.total * .85 ? 'warn' : 'bad';
+  const ckDeals = live.filter(d => d.status === 'Delivered' && d.type === 'New'), ckDone = ckDeals.filter(checkDone).length;
+  $('kpis').innerHTML = `
+  <div class="kpi"><small>Units sold</small><b>${tot}</b><span>${nNew} new &middot; ${nUsed} used${pend ? ' &middot; ' + pend + ' pending' : ''}</span>${cfg().salesSynced ? '<span>Logs synced ' + new Date(cfg().salesSynced).toLocaleString('en-US', { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '</span>' : ''}</div>
+  <div class="kpi"><small>Goal</small><b>${tot} / ${goal}</b><div class="pbar"><i class="${cls}" style="width:${pct}%"></i>${isCur ? `<span class="pace" style="left:${pacePct}%"></span>` : ''}</div><span>${isCur ? 'On pace for ' + proj + ' &middot; ' + sd.left + ' selling days left' : monthName(S.month)}</span></div>
+  <div class="kpi"><small>New</small><b>${nNew} / ${bud.New}</b><div class="pbar"><i style="width:${Math.min(100, nNew / Math.max(1, bud.New) * 100)}%"></i></div></div>
+  <div class="kpi"><small>Used</small><b>${nUsed} / ${bud.Used}</b><div class="pbar"><i style="width:${Math.min(100, nUsed / Math.max(1, bud.Used) * 100)}%"></i></div></div>
+  ${isMgr() ? (() => { const g = live.filter(d => d.front != null || d.back != null), sum = k => g.reduce((a, d) => a + (+d[k] || 0), 0), fr = sum('front'), bk = sum('back'), sd = sum('std');
+    return g.length ? `<div class="kpi mgr-only"><small>Gross (managers)</small><b>${usd(fr + bk)}</b><span>Front ${usd(fr)} &middot; Back ${usd(bk)}</span><span>Standards ${usd(sd)} &middot; ${usd((fr + bk) / g.length)} a deal (${g.length} deals)</span></div>` : `<div class="kpi mgr-only"><small>Gross (managers)</small><b>-</b><span>Front, back and standards fill in after the next nightly log sync</span></div>`; })() : ''}
+  <div class="kpi"><small>Delivery checklist</small><b>${ckDone} / ${ckDeals.length}</b><span>new-car deliveries with AcuraLink, survey and thank-you done</span></div>`;
+  /* manager budget and pace */
+  const soldOf = k => k === 'New' || k === 'Used' ? live.filter(d => d.type === k).length : live.filter(d => d.type === 'New' && modelOf(d) === k).length;
+  $('budget').querySelector('tbody').innerHTML = BUDGET_LINES.filter(([k]) => +bud[k] || soldOf(k)).map(([k, lab]) => {
+    const b = +bud[k] || 0, s = soldOf(k), left = Math.max(0, b - s), pj = usedDays ? Math.round(s / usedDays * sd.total) : s;
+    const need = !b ? '' : left === 0 ? 'Hit it' : past ? 'Missed by ' + left : sd.left ? (left / sd.left).toFixed(1) + ' a day' : left + ' short';
+    const ok = b && (left === 0 || pj >= b);
+    return `<tr class="${/^(MDX|RDX|ADX|Integra)$/.test(k) ? 'sub' : ''}"><td><b>${lab}</b></td><td>${b || '-'}</td><td>${s}</td><td>${b ? left : '-'}</td><td>${past ? s : pj}</td><td class="need ${b ? (ok ? 'ok' : 'bad') : ''}">${need}</td></tr>`;
+  }).join('') + (() => { const cap = +bud.TC || 0, used = tcUsed(S.month), left = Math.max(0, cap - used);
+    return `<tr><td><b>Lease tax credits</b></td><td>${cap || '-'}</td><td>${used}</td><td>${cap ? left : '-'}</td><td>${usedDays ? Math.round(used / usedDays * sd.total) : used}</td><td class="need ${cap ? (left ? 'ok' : 'bad') : ''}">${cap ? (left ? left + ' left' : 'All used') : 'Set how many you get in Edit budget'}</td></tr><tr><td colspan="6" style="color:var(--muted);font-size:12px">${tcHistNote(S.month)}</td></tr>`; })() + `<tr><td colspan="6" style="color:var(--muted);font-size:12px">${sd.total} selling days this month (closed Sundays) &middot; ${past ? 'month closed' : sd.left + ' left, counting today'}</td></tr>`;
+  /* leaderboard */
+  const reps = new Map();
+  const add = (name, d, c) => { if (!name) return; const r = reps.get(name) || { name, n: 0, u: 0, p: 0, cd: 0, ct: 0 }; if (d.type === 'New') r.n += c; else r.u += c; if (d.status === 'Pending') r.p += c; if (d.status === 'Delivered' && d.type === 'New') { r.ct++; if (checkDone(d)) r.cd++; } reps.set(name, r); };
+  view.forEach(d => { const c = credit(d); add(d.sp1, d, c); if (d.sp2 && d.sp2 !== d.sp1) add(d.sp2, d, c); });
+  const rows = [...reps.values()].map(r => Object.assign(r, { t: r.n + r.u, goal: +cfg().spGoals[r.name] || 0 }));
+  rows.sort((a, b) => S.lbSort !== 'new' ? b.t - a.t || b.n - a.n : b.n - a.n || b.t - a.t || a.name.localeCompare(b.name));
+  const gb = r => r.goal ? `<div class="pbar" title="${n1(r.t)} of ${r.goal}"><i style="width:${Math.min(100, r.t / r.goal * 100)}%"></i></div>` : '<span style="color:var(--muted)">Not set</span>';
+  const ck = r => r.ct ? `<span class="chk ${r.cd === r.ct ? 'done' : ''}">${r.cd} / ${r.ct} done</span>` : '';
+  $('lb').querySelector('tbody').innerHTML = rows.length ? rows.map((r, i) => `<tr class="${i === 0 ? 'top1' : ''}"><td class="rank">${i + 1}</td><td><b>${esc(r.name)}</b></td><td>${n1(r.n)}</td><td>${n1(r.u)}</td><td><b>${n1(r.t)}</b></td><td>${r.p ? n1(r.p) : ''}</td><td>${ck(r)}</td><td>${r.goal ? n1(r.t) + ' / ' + r.goal : ''} ${gb(r)}</td></tr>`).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--muted)">' + (f !== 'All' && live.length ? 'No ' + f.toLowerCase() + ' deals this month. Tap All to see all ' + live.length + '.' : 'No deals logged for this month yet.') + '</td></tr>';
+  $('lbCards').innerHTML = rows.map((r, i) => `<div class="lbcard"><div class="r1"><b>${i + 1}. ${esc(r.name)}</b><b>${n1(r.t)} units</b></div><div class="r2"><div>New<strong>${n1(r.n)}</strong></div><div>Used<strong>${n1(r.u)}</strong></div><div>Checklist<strong>${r.ct ? r.cd + '/' + r.ct : '-'}</strong></div></div>${r.goal ? gb(r) : ''}</div>`).join('') || '<div class="empty">No deals logged for this month yet.</div>';
+  /* deal log with checklist */
+  const q = S.dq.toLowerCase();
+  const feed = all.filter(d => (f === 'All' || (f === 'New' || f === 'Used' ? d.type === f : d.status === f)) && (!q || [d.stock, d.vehicle, d.dealNo].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.dealNo).localeCompare(String(a.dealNo)));
+  const dl = $('deals');
+  dl.innerHTML = feed.length ? feed.map((d, i) => { const c = checksOf(d);
+    const boxes = d.status === 'Unwound' || d.type !== 'New' ? '' : '<div class="checks">' + CHECKS.map(([k, lab]) => `<button type="button" class="ck" data-i="${i}" data-k="${k}" aria-pressed="${!!c[k]}"><i>${c[k] ? '&#10003;' : ''}</i>${lab}</button>`).join('') + (isMgr() && d.type === 'New' ? `<button type="button" class="ck" data-i="${i}" data-k="tc" aria-pressed="${tcOf(d)}"><i>${tcOf(d) ? '&#10003;' : ''}</i>Lease tax credit</button>` : '') + '</div>';
+    return `<div class="deal"><div class="d1">${fmt(d.date)}</div><div class="d2"><b><span class="badge ${d.type === 'New' ? 'N' : 'U'}">${d.type}</span>${esc(d.vehicle || '')}</b><span>Stock ${esc(d.stock || '-')}${d.dealNo ? ' &middot; deal ' + esc(d.dealNo) : ''} &middot; ${esc([d.sp1, d.sp2].filter(Boolean).join(' / '))}${isMgr() && d.cust ? ' &middot; <b>' + esc(d.cust) + '</b>' : ''}</span>${isMgr() && (d.front != null || d.back != null || d.std != null) ? `<span class="gross">Front <b class="${+d.front < 0 ? 'neg' : ''}">${usd(d.front)}</b> &middot; Standards <b>${usd(d.std)}</b> &middot; Back <b>${usd(d.back)}</b> &middot; Total <b>${usd((+d.front || 0) + (+d.back || 0))}</b></span>` : ''}${boxes}</div><div class="d3"><span class="badge ${d.status === 'Unwound' ? 'X' : d.status === 'Pending' ? 'P' : 'D'}">${d.status}</span>${credit(d) < 1 ? '<br><span style="color:var(--muted)">split, ½ each</span>' : ''}</div></div>`; }).join('') : '<div class="empty">' + (f !== 'All' && all.length ? 'No ' + f.toLowerCase() + ' deals this month. Tap All to see all ' + all.length + '.' : 'No deals match.') + '</div>';
+  dl.querySelectorAll('.ck').forEach(b => b.onclick = async () => {
+    const d = feed[+b.dataset.i], k = b.dataset.k, v = b.getAttribute('aria-pressed') !== 'true';
+    if (!me) return askName(() => b.click());
+    b.setAttribute('aria-pressed', v); b.querySelector('i').innerHTML = v ? '&#10003;' : '';
+    try { await apiPost('setDealCheck', { key: dealKey(d), field: k, value: v ? 1 : 0, by: me }); render(); }
+    catch (e) { toast('Could not save. Try again.'); render(); }
+  });
+}
+/* ===== 8. Manager: PIN, goals, uploads ===== */
+function pinSheet(after) {
+  sheet(`<h3>Manager PIN</h3><p>Unlocks uploads, push tags, lot locations and goals on this phone until you close the browser.${LIVE ? '' : ' Preview PIN is 1234.'}</p><div class="field"><input id="pinIn" type="password" inputmode="numeric" autocomplete="off" aria-label="Manager PIN"></div><p id="pinErr" style="color:var(--a5);min-height:1.2em"></p><div class="row"><button class="btn" data-x type="button">Cancel</button><button class="btn gold" data-ok type="button">Unlock</button></div>`, (sh, close) => {
+    sh.querySelector('[data-x]').onclick = close;
+    const go = async () => { const pin = $('pinIn').value.trim(); $('pinErr').textContent = 'Checking...';
+      try { auth.pin = pin; await apiPost('verifyManager', { pin }); sessionStorage.setItem(LS('pin'), pin); close(); applyMode(); render(); toast('Manager tools on'); after && after(); }
+      catch (e) { auth.pin = ''; $('pinErr').textContent = e.code === 'bad_pin' ? 'That PIN is not right.' : 'Could not check the PIN. Try again.'; } };
+    sh.querySelector('[data-ok]').onclick = go; $('pinIn').onkeydown = e => { if (e.key === 'Enter') go(); };
+  });
+}
+function goalSheet() {
+  const c = cfg(), m = S.month || monthKey(todayStr()), b = budgetFor(m);
+  const reps = [...new Set(DB.sales.flatMap(d => [d.sp1, d.sp2]).filter(Boolean))].sort();
+  const lines = reps.map(r => r + ': ' + (c.spGoals[r] || '')).join('\n');
+  const inp = (k, lab) => `<div class="field"><label for="b${k}">${lab}</label><input id="b${k}" type="number" inputmode="numeric" min="0" value="${b[k] ?? ''}"></div>`;
+  sheet(`<h3>Budget for ${monthName(m)}</h3><p>The board shows how many units a day you need to hit it, counting Monday to Saturday.</p>
+  <div class="grid2">${inp('New', 'New units (total)')}${inp('Used', 'Used units (total)')}${inp('MDX', 'MDX')}${inp('RDX', 'RDX')}${inp('ADX', 'ADX')}${inp('Integra', 'Integra')}${inp('TC', 'Lease tax credits we get this month')}</div>
+  <div class="field"><label for="gP">Push cars at this many days on the lot</label><input id="gP" type="number" inputmode="numeric" value="${c.pushDays}"></div>
+  <div class="field"><label for="gS">Salesperson unit goals (one per line, Name: units)</label><textarea id="gS" rows="6">${esc(lines)}</textarea></div>
+  <div class="row"><button class="btn" data-x type="button">Cancel</button><button class="btn primary" data-ok type="button">Save</button></div>`, (sh, close) => {
+    sh.querySelector('[data-x]').onclick = close;
+    sh.querySelector('[data-ok]').onclick = async () => {
+      const sp = {}; $('gS').value.split('\n').forEach(l => { const mm = l.match(/^(.+?)\s*[:=-]\s*(\d+(\.\d+)?)\s*$/); if (mm) sp[titleCase(mm[1])] = +mm[2]; });
+      const nb = {}; ['New', 'Used', 'MDX', 'RDX', 'ADX', 'Integra', 'TC'].forEach(k => { const v = $('b' + k).value; if (v !== '') nb[k] = +v; });
+      const budgets = Object.assign({}, c.budgets || {}, { [m]: nb });
+      try { await apiPost('setConfig', { config: { budgets, newGoal: nb.New || c.newGoal, usedGoal: nb.Used || c.usedGoal, pushDays: +$('gP').value || c.pushDays, spGoals: sp } }); render(); toast('Budget saved'); close(); }
+      catch (e) { toast('Could not save. Try again.'); }
+    };
+  });
+}
+/* --- file readers --- */
+async function pdfPages(f) {
+  if (!window.pdfjsLib) throw new Error('The PDF reader did not load. Check the connection and try again.');
+  const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()), disableFontFace: true, isEvalSupported: false }).promise; const pages = [];
+  for (let i = 1; i <= doc.numPages; i++) { const p = await doc.getPage(i); const vp = p.getViewport({ scale: 1 }); const tc = await p.getTextContent();
+    pages.push(tc.items.map(it => { const xy = vp.convertToViewportPoint(it.transform[4], it.transform[5]); return { s: it.str, x: xy[0], y: xy[1], w: it.width }; })); }
+  return pages;
+}
+function toDate(v, yearHint) {
+  if (v == null || v === '') return null;
+  if (v instanceof Date && !isNaN(v)) return isoLocal(v);
+  if (typeof v === 'number' && v > 20000 && v < 80000) { const d = new Date(Math.round((v - 25569) * 864e5)); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+  const s = String(v).trim(); let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return m[1] + '-' + pad(m[2]) + '-' + pad(m[3]);
+  m = s.match(/^(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?/);
+  if (m) { let y = m[3] ? (m[3].length === 2 ? '20' + m[3] : m[3]) : String(yearHint || new Date().getFullYear()); let out = y + '-' + pad(m[1]) + '-' + pad(m[2]); if (!m[3] && !yearHint && dayDiff(todayStr(), out) > 31) out = (+y - 1) + out.slice(4); return out; }
+  return null;
+}
+/* Reads NC Sales Log Acura SL / UC Sales Log Acura SL. Keeps only what the board needs: no customer names, no gross. */
+function readSalesLog(wb, fileName) {
+  const out = []; let typeFromFile = /\b(uc|used|pre-?owned)\b/i.test(fileName) ? 'Used' : /\b(nc|new)\b/i.test(fileName) ? 'New' : null;
+  const notes = [];
+  for (const name of wb.SheetNames) {
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, raw: true, defval: null });
+    let hi = -1, head = [];
+    for (let i = 0; i < Math.min(rows.length, 25); i++) { const r = (rows[i] || []).map(c => String(c ?? '').trim().toLowerCase());
+      if (r.some(c => /sales ?(rep|person|man)|^sp ?1?$|^salesperson/.test(c)) && r.some(c => /stock|deal/.test(c))) { hi = i; head = r; break; } }
+    if (hi < 0) continue;
+    const col = (...res) => { for (const re of res) { const i = head.findIndex(c => re.test(c)); if (i >= 0) return i; } return -1; };
+    const C = { rep: col(/^sales ?rep( ?1)?$/, /^sales ?person( ?1)?$/, /^salesman/, /^sp ?1?$/, /sales ?(rep|person)/), rep2: col(/(rep|person|sp) ?2/, /split/, /second/),
+      date: col(/^(deal |sold |delivery )?date/, /date/), dealNo: col(/deal ?(no|#|num)/, /^deal$/), stock: col(/stock/), year: col(/^year|^yr/), make: col(/^make/), model: col(/^model|vehicle/),
+      dstatus: col(/deal ?status/), status: col(/^status/), type: col(/^(new\/used|n\/u|type|condition)$/), cust: col(/^(customer|buyer|client)( name)?$/, /^last ?name$/), tc: col(/tax ?credit/, /^tc$/) };
+    const sheetType = /\b(uc|used)\b/i.test(name) ? 'Used' : /\b(nc|new)\b/i.test(name) ? 'New' : null;
+    const yearHint = (() => { const s = String(name).trim().match(/^(\d{1,2})[-\/ .](\d{2})$/); if (s) return 2000 + +s[2]; const m = (fileName + ' ' + name).match(/20\d\d/); return m ? +m[0] : null; })();
+    let n = 0;
+    for (const r of rows.slice(hi + 1)) {
+      if (!r) continue; const g = k => C[k] >= 0 ? r[C[k]] : null;
+      const repRaw = String(g('rep') || '').trim(); const stock = String(g('stock') || '').trim().toUpperCase();
+      if (!repRaw || (!stock && !g('dealNo'))) continue;
+      if (/^(total|totals|sub ?total)/i.test(repRaw)) continue;
+      const date = toDate(g('date'), yearHint); if (!date || date.slice(0, 7) < BOARD_START) continue;
+      const parts = repRaw.split(/\s*(?:\/|&|\+|,| and )\s*/i).map(titleCase).filter(Boolean);
+      const rep2 = titleCase(g('rep2') || '') || parts[1] || null;
+      const st = String(g('dstatus') || g('status') || '').toLowerCase();
+      const status = /unw|un-w|dead|cancel|void|back ?out/.test(st) ? 'Unwound' : /pend|work|book|wait|cit|open/.test(st) ? 'Pending' : 'Delivered';
+      const tcol = String(g('type') || '').toLowerCase();
+      const type = /used|^u|pre|cpo|cert/.test(tcol) ? 'Used' : /new|^n/.test(tcol) ? 'New' : sheetType || typeFromFile || 'New';
+      const vehicle = [g('year'), g('make'), g('model')].filter(Boolean).map(v => String(v).trim()).join(' ').replace(/\b([A-Z]{3,})\b/g, w => /^(MDX|RDX|ADX|TLX|ILX|RLX|NSX|ZDX|TSX|CRV|SUV|AWD)$/.test(w) ? w : titleCase(w));
+      out.push({ id: type[0] + '-' + (g('dealNo') || stock || out.length), month: monthKey(date), date, type, dealNo: g('dealNo') != null ? String(g('dealNo')).trim() : '', stock, vehicle, sp1: parts[0], sp2: rep2 && rep2 !== parts[0] ? rep2 : null, status, cust: g('cust') ? titleCase(String(g('cust'))).slice(0, 40) : null, tc: C.tc >= 0 ? (/^(|na|n\/a|n|no|0|-)$/i.test(String(g('tc') ?? '').trim()) ? 0 : 1) : null });
+      n++;
+    }
+    if (n) notes.push(name + ': ' + n + ' deals');
+  }
+  splitJoined(out);
+  return { deals: out, notes };
+}
+/* "CORTEZRON" typed without a slash becomes Cortez / Ron when both are known reps. */
+function splitJoined(deals) {
+  const known = {}; deals.forEach(d => { if (d.sp1) known[d.sp1.toLowerCase()] = d.sp1; if (d.sp2) known[d.sp2.toLowerCase()] = d.sp2; });
+  deals.forEach(d => {
+    if (d.sp2 || !d.sp1) return; const s = d.sp1.toLowerCase();
+    if (known[s] && deals.filter(x => x.sp1 === d.sp1 && !x.sp2).length > 1) return;
+    for (let i = 2; i <= s.length - 2; i++) { const a = s.slice(0, i), b = s.slice(i); if (known[a] && known[b]) { d.sp1 = known[a]; d.sp2 = known[b]; return; } }
+  });
+}
+function mergeVsr(results) {
+  const rd = results.map(r => r.reportDate).filter(Boolean).sort().pop() || todayStr();
+  const stores = [...new Set(results.map(r => r.store))];
+  const prev = new Map(DB.inventory.map(u => [u.vin, u]));
+  const loaners = new Set(results.flatMap(r => r.loanerVins || []));
+  const fresh = []; const now = new Set();
+  for (const r of results) for (const a of r.units) {
+    const u = Object.fromEntries(K.map((k, i) => [k, a[i] ?? null])); u.year = yearOf(u.vin); now.add(u.vin);
+    const o = prev.get(u.vin);
+    if (o) { ['dmg', 'client', 'hold', 'location', 'spot', 'locAt', 'pdi', 'push', 'pushNote', 'reserved', 'reservedFor', 'reservedAt', 'mgrNote', 'trip', 'arrivedOn'].forEach(k => { if (o[k] && !u[k]) u[k] = o[k]; }); u.first = o.first || cfg().reportDate || rd;
+      if (o.arrivedOn && o.arrivedOn > rd && u.status !== 'H') { u.status = 'H'; u.since = o.arrivedOn; u.eta = null; } } else u.first = rd;
+    fresh.push(u);
+  }
+  const sold = [];
+  for (const o of DB.inventory) {
+    if (!stores.includes(o.store) || now.has(o.vin) || loaners.has(o.vin) || ((o.src === 'web' || o.src === 'trip') && (o.first || '') > rd && o.status !== 'S')) continue;
+    const s = Object.assign({}, o);
+    if (s.status !== 'S') { if (s.status !== 'H') continue; s.status = 'S'; s.soldOn = rd; }
+    if (dayDiff(s.soldOn || rd, rd) <= 45) sold.push(s);
+  }
+  const keep = DB.inventory.filter(u => !stores.includes(u.store) || (u.src === 'web' && !now.has(u.vin) && (u.first || '') > rd && u.status !== 'S'));
+  return { inventory: keep.concat(fresh, sold), reportDate: rd, stores, added: fresh.filter(u => !prev.has(u.vin)).length, gone: sold.filter(u => !prev.get(u.vin) || prev.get(u.vin).status !== 'S').length, loaners: results.reduce((a, r) => a + (r.loaners || 0), 0) };
+}
+function uploadSheet() {
+  if (!isMgr()) return pinSheet(uploadSheet);
+  let files = [];
+  sheet(`<h3>Update inventory and sales logs</h3><p>Drop in any of these, together or one at a time:<br>&bull; Vehicle Status Report PDFs for Sugar Land and Southwest Houston (loaners marked L are left out)<br>&bull; NC Sales Log Acura SL.xlsx and UC Sales Log Acura SL.xlsx</p>
+  <label class="drop" id="drop" tabindex="0">Tap to choose files, or drag them here</label><div class="filelist" id="flist"></div>
+  <div id="sum" class="field"></div>
+  <div class="row"><button class="btn" data-x type="button">Cancel</button><button class="btn primary" data-ok type="button" disabled>Update for everyone</button></div>`, (sh, close) => {
+    const drop = $('drop'), ok = sh.querySelector('[data-ok]'); let plan = null;
+    drop.onclick = () => $('fileIn').click(); drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('fileIn').click(); } };
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); }; drop.ondragleave = () => drop.classList.remove('over');
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); take([...e.dataTransfer.files]); };
+    $('fileIn').onchange = e => { take([...e.target.files]); e.target.value = ''; };
+    sh.querySelector('[data-x]').onclick = close;
+    async function take(fs) {
+      files = files.concat(fs); $('flist').innerHTML = files.map(f => `<div><span>${esc(f.name)}</span><span>reading...</span></div>`).join('');
+      ok.disabled = true; $('sum').textContent = 'Reading files...';
+      try { plan = await readAll(files); $('flist').innerHTML = plan.lines.map(l => `<div><span>${esc(l[0])}</span><span>${esc(l[1])}</span></div>`).join(''); $('sum').innerHTML = '<p>' + plan.summary + '</p>'; ok.disabled = !plan.changed; }
+      catch (err) { $('sum').innerHTML = '<p style="color:var(--a5)">' + esc(err.message || 'Could not read those files') + '</p>'; }
+    }
+    ok.onclick = async () => { ok.disabled = true; ok.textContent = 'Saving...';
+      try { await apiPost('publish', plan.body); if (!LIVE) render(); toast('Updated for everyone'); close(); }
+      catch (e) { ok.disabled = false; ok.textContent = 'Update for everyone'; toast(e.code === 'bad_pin' ? 'Manager PIN expired. Unlock again.' : 'Could not save. Try again.'); } };
+  });
+}
+async function readAll(files) {
+  const lines = [], vsr = [], deals = []; const dealMonths = { New: new Set(), Used: new Set() };
+  for (const f of files) {
+    if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') {
+      const r = window.parseVSR(await pdfPages(f));
+      if (!r.store || (!r.units.length && !r.loaners)) { lines.push([f.name, 'Not a Vehicle Status Report']); continue; }
+      if (r.store !== 'SL' && r.store !== 'SW') { lines.push([f.name, 'Dealer ' + r.store + ' is not one of our stores']); continue; }
+      vsr.push(r); lines.push([f.name, STORE[r.store] + ' report ' + fmt(r.reportDate) + ': ' + r.units.length + ' cars, ' + r.loaners + ' loaners left out']);
+    } else {
+      if (!window.XLSX) throw new Error('The Excel reader did not load. Check the connection and try again.');
+      const wb = XLSX.read(await f.arrayBuffer(), { type: 'array', cellDates: true });
+      const r = readSalesLog(wb, f.name);
+      if (!r.deals.length) { lines.push([f.name, 'No deals found (needs Sales Rep, Date and Stock No. columns)']); continue; }
+      r.deals.forEach(d => dealMonths[d.type].add(d.month)); deals.push(...r.deals);
+      const t = [...new Set(r.deals.map(d => d.type))].join(' + ');
+      lines.push([f.name, t + ': ' + r.deals.length + ' deals (' + [...new Set(r.deals.map(d => monthName(d.month)))].join(', ') + ')']);
+    }
+  }
+  const body = {}; const parts = []; let changed = false;
+  if (vsr.length) { const m = mergeVsr(vsr); body.inventory = m.inventory; body.config = { reportDate: m.reportDate, checked: todayStr() }; changed = true;
+    parts.push(`Inventory for ${m.stores.map(s => STORE[s]).join(' and ')} from the ${fmt(m.reportDate)} report: ${m.added} new arrivals on the report, ${m.gone} moved to Sold or gone, ${m.loaners} loaners left out.`); }
+  if (deals.length) {
+    const keep = DB.sales.filter(d => !dealMonths[d.type].has(d.month));
+    const byId = new Map(); deals.forEach(d => { let id = d.id; while (byId.has(id)) id += '+'; d.id = id; byId.set(id, d); });
+    body.sales = keep.concat([...byId.values()]); changed = true;
+    const cnt = t => deals.filter(d => d.type === t && d.status !== 'Unwound').length;
+    parts.push(`Sales logs: ${cnt('New')} new and ${cnt('Used')} used deals. These replace what was on the board for the same months.`);
+    if (!body.inventory) body.inventory = DB.inventory.map(u => Object.assign({}, u));
+    const tmp = { inventory: body.inventory, sales: body.sales }; const before = tmp.inventory.filter(u => u.status === 'S').length; autoSold(tmp);
+    const flipped = tmp.inventory.filter(u => u.status === 'S').length - before; if (flipped) parts.push(flipped + ' new cars on the lot matched a logged stock # and move to Sold.');
+  }
+  return { lines, body, changed, summary: parts.join('<br>') || 'Nothing to update yet.' };
+}
+
+/* ===== 9. Page wiring ===== */
+function applyMode() {
+  document.body.classList.toggle('mgr', isMgr());
+  $('mgrBtn').classList.toggle('mgr-on', isMgr()); $('mgrLab').textContent = isMgr() ? 'Manager on' : 'Manager';
+  $('tabLot').setAttribute('aria-selected', S.tab === 'lot'); $('tabSales').setAttribute('aria-selected', S.tab === 'sales');
+  $('view-lot').hidden = S.tab !== 'lot'; $('view-sales').hidden = S.tab !== 'sales';
+}
+function render() {
+  applyMode();
+  const rd = cfg().reportDate; const old = rd ? dayDiff(rd, todayStr()) : null; const ck = cfg().checked;
+  const ws = cfg().webSynced ? new Date(cfg().webSynced) : null; const wsFresh = ws && (Date.now() - ws) < 36e5 * 26;
+  const stale = !wsFresh && old > 7 && !(ck && dayDiff(ck, todayStr()) < 3);
+  $('asof').textContent = (ws ? 'Website checked ' + ws.toLocaleString('en-US', { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' · ' : '') + (rd ? 'Factory report ' + fmt(rd) + (stale ? ' · ' + old + ' days old' : '') : 'No inventory loaded yet');
+  $('asof').className = 'asof' + (stale ? ' stale' : '');
+  if (S.tab === 'lot') renderLot(); else renderBoard();
+}
+document.querySelectorAll('#storeSeg button').forEach(b => b.onclick = () => { S.store = b.dataset.store; S.seg = null; saveView(); render(); });
+document.querySelectorAll('#statusSeg button').forEach(b => b.onclick = () => { S.status = b.dataset.status; S.seg = null; saveView(); render(); });
+let qt; $('q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim(); render(); }, 120); };
+$('sort').value = S.sort; $('sort').onchange = e => { S.sort = e.target.value; saveView(); render(); };
+$('onlyNew').onchange = e => { S.onlyNew = e.target.checked; S.seg = null; render(); };
+$('onlyPush').onchange = e => { S.onlyPush = e.target.checked; S.seg = null; render(); };
+/* Color code decoder: every paint / interior code combo on the factory report, by model. Tap a row to find those cars. */
+function codesSheet() {
+  const m = new Map();
+  for (const u of DB.inventory) { const ec = ccode(u.ext); if (!ec) continue; const k = u.model + '|' + ec + '|' + ccode(u.int);
+    const r = m.get(k) || { model: u.model, ec, ic: ccode(u.int), ext: base(u.ext), int: base(u.int), n: 0, inc: 0 }; if (u.status === 'H') r.n++; else if (u.status !== 'S') r.inc++; m.set(k, r); }
+  const order = ['MDX', 'RDX', 'ADX', 'Integra', 'TLX', 'ZDX'], rows = [...m.values()].sort((a, b) => (order.indexOf(a.model) - order.indexOf(b.model)) || a.ec.localeCompare(b.ec));
+  const body = q => { const f = rows.filter(r => !q || [r.model, r.ec, r.ic, r.ext, r.int].join(' ').toLowerCase().includes(q)); let html = '', cur = '';
+    for (const r of f) { if (r.model !== cur) { if (cur) html += '</tbody></table>'; cur = r.model; html += `<h4>${esc(r.model)}</h4><table class="codes"><thead><tr><th>Code</th><th>Paint</th><th>Interior</th><th>On lot</th><th>Incoming</th></tr></thead><tbody>`; }
+      html += `<tr data-c="${esc(r.ec)}" data-m="${esc(r.model)}"><td><span class="cc">${esc(r.ec)}</span>${r.ic ? ' <span class="cc">' + esc(r.ic) + '</span>' : ''}</td><td><span class="sw" style="background:${hex(r.ext, PAINT)}"></span>${esc(r.ext)}</td><td><span class="sw" style="background:${hex(r.int, INT)}"></span>${esc(r.int)}</td><td>${r.n || ''}</td><td>${r.inc || ''}</td></tr>`; }
+    return (html ? html + '</tbody></table>' : '<p>No color codes yet. They come from the factory report (VSR) upload.</p>'); };
+  sheet(`<h3>Color codes</h3><p>Factory paint code (first) and interior code from the VSR. The same code can mean a different combo on a different model. Tap a row to see those cars.</p>
+  <div class="field"><input id="ccq" type="search" placeholder="Type a code like WX, or a color like parchment" aria-label="Search color codes"></div><div id="ccBody"></div>
+  <div class="row"><button class="btn" data-x type="button">Close</button></div>`, (sh, close) => {
+    sh.querySelector('.box').classList.add('wide');
+    const draw = () => { $('ccBody').innerHTML = body($('ccq').value.trim().toLowerCase());
+      $('ccBody').querySelectorAll('tr[data-c]').forEach(tr => tr.onclick = () => { S.q = tr.dataset.m + ' (' + tr.dataset.c.toLowerCase() + ')'; $('q').value = S.q; close(); render(); }); };
+    $('ccq').oninput = draw; draw(); sh.querySelector('[data-x]').onclick = close; });
+}
+$('codesBtn').onclick = codesSheet;
+/* ===== Car location: quick mark (managers) and the lot map (everyone) ===== */
+function pdiSheet(u) {
+  if (!isMgr()) return pinSheet(() => pdiSheet(u));
+  sheet(`<h3>PDI done on ${esc(u.model)} ${esc(u.trim)} &middot; ${esc(u.stock)}?</h3><p>Marks the car here and ready to show. Salespeople see "PDI done" with today's date.</p>
+  <div class="row"><button class="btn" data-x type="button">Cancel</button><button class="btn primary" data-ok type="button">Yes, PDI done</button></div>`, (sh, close) => {
+    sh.querySelector('[data-x]').onclick = close;
+    sh.querySelector('[data-ok]').onclick = async () => { try { await apiPost('setUnitMeta', { vin: u.vin, pdi: todayStr() }); render(); toast('PDI marked done'); close(); } catch (e) { toast(e.code === 'bad_pin' ? 'Manager PIN expired. Unlock again.' : 'Could not save. Try again.'); } };
+  });
+}
+function locSheet(u) {
+  if (!isMgr()) return pinSheet(() => locSheet(u));
+  let pick = u.location || '';
+  sheet(`<h3>Where is ${esc(u.model)} ${esc(u.trim)} &middot; ${esc(u.stock)}?</h3><p>Tap a zone, add the row or what it's near, then Save.</p>
+  <div class="zones" id="zp">${locs().map(l => `<button type="button" class="zone-b" aria-pressed="${l === pick}">${esc(l)}</button>`).join('')}</div>
+  <div class="field"><label for="lSp">Spot (optional)</label><input id="lSp" maxlength="60" placeholder="Example: row 2 by the flag pole"></div>
+  <div class="row"><button class="btn" data-clr type="button">Clear</button><button class="btn" data-x type="button">Cancel</button><button class="btn primary" data-ok type="button">Save</button></div>`, (sh, close) => {
+    $('lSp').value = u.spot || '';
+    sh.querySelectorAll('.zone-b').forEach(b => b.onclick = () => { pick = b.textContent; sh.querySelectorAll('.zone-b').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    const save = async (loc, spot) => { try { await apiPost('setUnitMeta', { vin: u.vin, location: loc, spot: spot, locAt: loc ? todayStr() : '' }); render(); toast(loc ? 'Location saved' : 'Location cleared'); close(); } catch (e) { toast(e.code === 'bad_pin' ? 'Manager PIN expired. Unlock again.' : 'Could not save. Try again.'); } };
+    sh.querySelector('[data-x]').onclick = close;
+    sh.querySelector('[data-clr]').onclick = () => save('', '');
+    sh.querySelector('[data-ok]').onclick = () => pick ? save(pick, $('lSp').value.trim()) : toast('Tap a zone first');
+  });
+}
+const ZONE_BOX = { 'Back lot (Cotesworth)': [70, 8, 300, 44], 'Addison Ave side': [8, 60, 56, 170], 'Showroom': [92, 70, 120, 70], 'Service drive': [92, 146, 120, 40], 'Freeway-side lot': [230, 60, 132, 140], 'Front entrance': [8, 238, 120, 40], 'Front line (US-59)': [136, 214, 226, 64] };
+function lotMap(focus) {
+  const inv = (DB.inventory || []).filter(u => u.status === 'H' && u.store !== 'SW'), cnt = l => inv.filter(u => u.location === l).length, unset = inv.filter(u => !u.location).length;
+  const zs = locs(), onMap = zs.filter(z => ZONE_BOX[z]), off = zs.filter(z => !ZONE_BOX[z]);
+  const box = z => { const [x, y, w, h] = ZONE_BOX[z], n = cnt(z), b = z === 'Showroom' || z === 'Service drive';
+    return `<g class="zg${z === focus ? ' on' : ''}" data-z="${esc(z)}" tabindex="0" role="button" aria-label="${esc(z)}, ${n} cars"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="${b ? 'bld' : 'lot'}"/>${(w < 80 ? z.replace(/ \(.*\)/, '').split(' ') : [z.replace(/ \(.*\)/, '')]).map((t, i, a) => `<text x="${x + w / 2}" y="${y + h / 2 - 4 - (a.length - 1 - i) * 13}" text-anchor="middle">${esc(t)}</text>`).join('')}<text x="${x + w / 2}" y="${y + h / 2 + 13}" text-anchor="middle" class="n">${n} car${n === 1 ? '' : 's'}</text></g>`; };
+  sheet(`<h3>Lot map &middot; Sugar Land</h3><p>Tap a zone to see the cars parked there. ${unset ? unset + ' cars on the lot have no location yet.' : ''}</p>
+  <svg viewBox="-14 -10 384 312" class="lotmap" role="img" aria-label="Lot map"><text x="185" y="296" text-anchor="middle" class="road">US-59 frontage road (freeway)</text><text x="220" y="0" text-anchor="middle" class="road">Cotesworth Ave</text><text x="-4" y="160" text-anchor="middle" class="road" transform="rotate(-90 -4 160)">Addison Ave</text>${onMap.map(box).join('')}</svg>
+  ${off.length ? '<div class="zones">' + off.map(z => `<button type="button" class="zone-b" data-z="${esc(z)}">${esc(z)} <b>${cnt(z)}</b></button>`).join('') + '</div>' : ''}
+  <div class="row">${isMgr() ? '<button class="btn" data-ed type="button">Edit zones</button>' : ''}<button class="btn" data-x type="button">Close</button></div>`, (sh, close) => {
+    sh.querySelector('.box').classList.add('wide');
+    const go = z => { S.q = z; $('q').value = z; close(); render(); };
+    sh.querySelectorAll('[data-z]').forEach(g => { g.onclick = () => go(g.dataset.z); g.onkeydown = e => { if (e.key === 'Enter') go(g.dataset.z); }; });
+    sh.querySelector('[data-x]').onclick = close;
+    const ed = sh.querySelector('[data-ed]'); if (ed) ed.onclick = () => { close(); zoneSheet(); };
+  });
+}
+function zoneSheet() {
+  if (!isMgr()) return pinSheet(zoneSheet);
+  sheet(`<h3>Lot zones</h3><p>One zone per line. These names show on the map when they match the built-in ones; any new zone shows as a button under the map.</p>
+  <div class="field"><textarea id="zT" rows="10" maxlength="800"></textarea></div>
+  <div class="row"><button class="btn" data-rs type="button">Reset to default</button><button class="btn" data-x type="button">Cancel</button><button class="btn primary" data-ok type="button">Save zones</button></div>`, (sh, close) => {
+    $('zT').value = locs().join('\n');
+    sh.querySelector('[data-rs]').onclick = () => { $('zT').value = LOCATIONS.join('\n'); };
+    sh.querySelector('[data-x]').onclick = close;
+    sh.querySelector('[data-ok]').onclick = async () => { try { await apiPost('setConfig', { config: { locations: $('zT').value.split('\n').map(x => x.trim()).filter(Boolean).join('\n') } }); render(); toast('Zones saved'); close(); } catch (e) { toast(e.code === 'bad_pin' ? 'Manager PIN expired. Unlock again.' : 'Could not save. Try again.'); } };
+  });
+}
+$('mapBtn').onclick = () => lotMap();
+/* ===== Programs & incentives (managers keep these current; everyone sees them) ===== */
+const progs = () => cfg().programs || {};
+const progLines = (m, src) => { const p = progs(); if (p.through && p.through < todayStr()) return []; return String((src || p)[m] || '').split('\n').map(x => x.trim()).filter(Boolean); };
+const salesSrc = () => progs().sales || (isMgr() ? {} : progs());
+/* APC code in bold color, the conditions in (parentheses) in small print */
+const progFmt = l => esc(l).replace(/\b(AP-[0-9A-Z]{2,5}|AP-N\d{3})\b/g, '<b class="apc">$1</b>').replace(/\(([^()]*)\)/g, '<small class="stip">$1</small>');
+function renderProgs() {
+  const el = $('progs'), p = progs(), expired = p.through && p.through < todayStr();
+  const picked = [...S.model].filter(m => MODELS.includes(m)), q = (S.q || '').toLowerCase(), hit = MODELS.filter(m => q.includes(m.toLowerCase()));
+  const ss = salesSrc(), focus = picked.length ? picked : hit, show = (focus.length ? focus : MODELS).filter(m => progLines(m, ss).length || (isMgr() && progLines(m).length)), all = expired ? [] : progLines('ALL', ss);
+  if (!show.length && !all.length && !String(ss.SEASON || '').trim()) { el.innerHTML = isMgr() ? '<div class="prog-head"><h2>Programs &amp; incentives</h2><button class="btn sm" id="progEdit" type="button">' + (expired ? 'Programs expired. Update' : 'Add programs') + '</button></div>' : ''; el.hidden = !isMgr(); const b = $('progEdit'); if (b) b.onclick = progSheet; return; }
+  el.hidden = false;
+  const mgr = isMgr(), plain = l => esc(l.replace(/\b(AP-[0-9A-Z]{2,5}|AP-N\d{3})\b:?\s*/g, '').replace(/\s*\([^()]*\)/g, ''));
+  const li = l => '<li>' + (mgr ? progFmt(l) : plain(l)) + '</li>';
+  const top = m => mgr ? progLines(m) : progLines(m, ss), tl = cfg().tcLeft;
+  const mgrBlock = m => mgr && progLines(m, ss).length ? `<details class="prog-mgr"><summary>What salespeople see</summary><ul>${progLines(m, ss).map(l => '<li>' + plain(l) + '</li>').join('')}</ul></details>` : '';
+  const sl = String((ss.SEASON || '')).split('\n').map(x => x.trim()).filter(Boolean), se = p.seasonEnd || (p.sales || {}).seasonEnd || '';
+  const seasonBlock = sl.length && (!se || se >= todayStr()) ? `<div class="prog prog-season"><b>Limited time${se ? ' &middot; ends ' + fmt(se) : ''}</b><ul>${sl.map(li).join('')}</ul></div>` : '';
+  const tcLine = !mgr && tl && tl.cap ? `<p class="prog-tc"><b>${tl.left}</b> Texas lease tax credit${tl.left === 1 ? '' : 's'} left this month${tl.left ? ', don\'t miss out. Ask the desk on every lease.' : '. Ask the desk.'}</p>` : '';
+  el.innerHTML = `<details ${focus.length ? 'open' : ''}><summary class="prog-head"><h2>${mgr ? 'Programs &amp; incentives' : 'Current programs'}${focus.length ? ' &middot; ' + esc(focus.join(', ')) : ''}</h2><small>${mgr ? (p.through ? 'through ' + fmt(p.through) + ' &middot; ' : '') + 'internal, verify on iN before quoting' : 'a guide, not a pitch'}</small>${isMgr() ? '<button class="btn sm" id="progEdit" type="button">Edit</button>' : ''}</summary>
+  ${seasonBlock}${mgr ? '' : '<p class="prog-disc">Use this as a guide to ask the right questions (current Acura owner? military? lease or finance?), not to pitch right away. Programs change monthly and the desk gives the final numbers.</p>'}${tcLine}<div class="prog-grid">${show.map(m => `<div class="prog"><b style="color:${MC[m] || 'inherit'}">${esc(m)}</b><ul>${top(m).map(li).join('')}</ul>${mgrBlock(m)}</div>`).join('')}${top('ALL').length ? `<div class="prog"><b>All models</b><ul>${top('ALL').map(li).join('')}</ul>${mgrBlock('ALL')}</div>` : ''}</div>${isMgr() && p.note ? '<p class="prog-note">' + esc(p.note) + '</p>' : ''}</details>`;
+  const b = $('progEdit'); if (b) b.onclick = e => { e.preventDefault(); progSheet(); };
+}
+function progSheet() {
+  if (!isMgr()) return pinSheet(progSheet);
+  const p = progs();
+  sheet(`<h3>Programs &amp; incentives</h3><p>One program per line. Start a line with its APC code (it shows in bold) and put conditions in (parentheses), they show in small print. <b>Sales see</b> is the short list salespeople get; <b>Managers only</b> holds the full detail: lease cash, Precision Cash, FlexCash, money factors.</p>
+  <div class="grid2"><div class="field"><label for="pT">Good through</label><input id="pT" type="date"></div><div class="field"><label for="pN">Note (optional)</label><input id="pN" maxlength="120" placeholder="Example: holiday cash ends 12/31"></div></div>
+  <div class="grid2"><div class="field"><label for="s_SEASON">Limited-time / seasonal (everyone sees, top of the list)</label><textarea id="s_SEASON" rows="4" maxlength="1000" placeholder="Example: Black Friday bonus on in-stock MDX"></textarea></div><div class="field"><label for="pSE">Seasonal ends (hides itself after this date)</label><input id="pSE" type="date"></div></div>
+  ${MODELS.concat('ALL').map(m => `<div class="grid2"><div class="field"><label for="s_${m}">${m === 'ALL' ? 'All models' : m}: sales see</label><textarea id="s_${m}" rows="5" maxlength="1000"></textarea></div><div class="field"><label for="p_${m}">${m === 'ALL' ? 'All models' : m}: managers only</label><textarea id="p_${m}" rows="5" maxlength="2500"></textarea></div></div>`).join('')}
+  <div class="row"><button class="btn" data-x type="button">Cancel</button><button class="btn primary" data-ok type="button">Save programs</button></div>`, (sh, close) => {
+    sh.querySelector('.box').classList.add('wide');
+    $('pT').value = p.through || ''; $('pN').value = p.note || ''; const sp = p.sales || {}; $('s_SEASON').value = sp.SEASON || ''; $('pSE').value = p.seasonEnd || ''; MODELS.concat('ALL').forEach(m => { $('p_' + m).value = p[m] || ''; $('s_' + m).value = sp[m] || ''; });
+    sh.querySelector('[data-x]').onclick = close;
+    sh.querySelector('[data-ok]').onclick = async () => { const np = { through: $('pT').value, note: $('pN').value.trim(), updated: todayStr(), seasonEnd: $('pSE').value }; np.sales = { SEASON: $('s_SEASON').value.trim() }; MODELS.concat('ALL').forEach(m => { np[m] = $('p_' + m).value.trim(); np.sales[m] = $('s_' + m).value.trim(); });
+      try { await apiPost('setConfig', { config: { programs: np } }); render(); toast('Programs saved'); close(); } catch (e) { toast(e.code === 'bad_pin' ? 'Manager PIN expired. Unlock again.' : 'Could not save. Try again.'); } };
+  });
+}
+$('clearAll').onclick = () => { S.onlyNew = S.onlyPush = false; ['model', 'trim', 'year', 'drive', 'ext', 'int'].forEach(k => S[k].clear()); S.seg = null; S.q = ''; $('q').value = ''; render(); };
+$('tabLot').onclick = () => { S.tab = 'lot'; saveView(); render(); };
+$('tabSales').onclick = () => { S.tab = 'sales'; saveView(); render(); };
+$('mgrBtn').onclick = () => { if (!isMgr()) return pinSheet();
+  sheet('<h3>Manager tools</h3><div class="row" style="justify-content:flex-start"><button class="btn primary" data-u type="button">Update inventory / logs</button><button class="btn" data-g type="button">Budget &amp; goals</button><button class="btn" data-l type="button">Lock</button></div>', (sh, close) => {
+    sh.querySelector('[data-u]').onclick = () => { close(); uploadSheet(); };
+    sh.querySelector('[data-g]').onclick = () => { close(); goalSheet(); };
+    sh.querySelector('[data-l]').onclick = () => { auth.pin = ''; sessionStorage.removeItem(LS('pin')); close(); render(); toast('Manager tools locked'); };
+  }); };
+$('updateBtn').onclick = uploadSheet; $('upBtn2').onclick = uploadSheet; $('goalBtn').onclick = goalSheet; $('budgetBtn').onclick = goalSheet;
+$('monthSel').onchange = e => { S.month = e.target.value; render(); };
+document.querySelectorAll('#dealSeg button').forEach(b => b.onclick = () => { S.dealF = b.dataset.f; render(); });
+document.querySelectorAll('#lbSort button').forEach(b => b.onclick = () => { S.lbSort = b.dataset.s; render(); });
+let dqt; $('dq').oninput = e => { clearTimeout(dqt); dqt = setTimeout(() => { S.dq = e.target.value.trim(); render(); }, 120); };
+let pollT; function startPolling() { clearInterval(pollT); pollT = setInterval(() => { if (!document.hidden) refresh(true); }, 60000); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && LIVE && auth.pass) refresh(true); });
+
+/* ===== 10. Start ===== */
+if (LIVE) {
+  try { const c = localStorage.getItem(LS('cache')); if (c) DB = normalize(JSON.parse(c)); } catch (e) {}
+  render();
+  if (!auth.pass) gate(); else { refresh(); startPolling(); }
+} else {
+  DB = local.load();
+  $('demoWrap').hidden = false;
+  $('demoNote').innerHTML = '<b>Preview mode.</b> Changes save on this device only. To share it with the team, paste your Google Apps Script link into <code>API_URL</code> at the top of this file (see SETUP_GUIDE.txt). Preview manager PIN: 1234.';
+  render();
+}
+})();
+
+</script>
+</body>
+</html>
